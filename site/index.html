@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumix G81 CFW — 99:59 statt 29:59</title>
+<meta name="description" content="Custom Firmware für die Panasonic Lumix DMC-G81 (MC361). Aufnahmelimit 29:59 → 99:59.">
+<style>
+  :root{--bg:#0b0c0d;--panel:#131517;--line:#24282c;--text:#e9e7e2;--muted:#8f959b;--accent:#ffb020;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;padding:0 20px 64px}
+  .wrap{max-width:680px;margin:0 auto}
+  header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+  .eyebrow{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
+  h1{font-size:clamp(30px,7vw,44px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 12px;font-weight:650}
+  h1 span{color:var(--muted)}
+  .lead{color:var(--muted);margin:0}
+  .badge{display:inline-flex;align-items:center;gap:8px;margin-top:22px;border:1px solid #4a3a12;background:#1d1710;color:var(--accent);font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:32px 0;border-radius:12px;overflow:hidden}
+  .facts div{background:var(--panel);padding:18px 16px}
+  .facts dt{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .facts dd{margin:0;font-size:19px;font-weight:600}
+  .facts dd small{display:block;font:400 12px/1.4 var(--mono);color:var(--muted);margin-top:4px}
+  h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);font-weight:600;margin:40px 0 14px}
+  .soon{border:1px dashed var(--line);border-radius:12px;padding:20px 22px;color:var(--muted)}
+  .soon b{display:block;color:var(--text);font-size:18px;margin-bottom:4px}
+  p{margin:0 0 12px}
+  footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:#6d7379;font-size:13px;line-height:1.7}
+  a{color:var(--accent)}
+  code{font:400 13px/1.6 var(--mono);background:var(--panel);border:1px solid var(--line);padding:2px 6px;border-radius:5px;color:var(--text)}
+  @media(max-width:520px){.facts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Custom Firmware · Panasonic Lumix</p>
+  <h1>Lumix G81<br><span>99:59 statt 29:59</span></h1>
+  <p class="lead">Gepatchter Firmware-Container für die DMC-G81 (MC361). Kein Hardware-Eingriff, Flash über die SD-Karte.</p>
+  <div class="badge"><i></i>In Arbeit — Download folgt</div>
+</header>
+
+<dl class="facts">
+  <div><dt>Limit</dt><dd>99:59<small>vorher 29:59</small></dd></div>
+  <div><dt>Basis</dt><dd>V1.6 → v1.7<small>Container unsigniert</small></dd></div>
+  <div><dt>Datei</dt><dd>76,7 MB<small>MC361.upd</small></dd></div>
+</dl>
+
+<h2>Status</h2>
+<div class="soon">
+  <b>Download noch nicht freigeschaltet</b>
+  Die Firmware wird erst veröffentlicht, wenn der Flash am Gerät verifiziert ist. Bis dahin gibt es hier keine Datei — keine halbe Sache.
+</div>
+
+<h2>Was es macht</h2>
+<p>Die DMC-G81 bricht Videoaufnahmen bei 29:59 ab. Ein gepatchtes Limit im <code>program</code>-Modul hebt die Grenze auf 99:59 — PAL und NTSC, ohne Änderung an der Hardware.</p>
+<p>Der Flash läuft über die SD-Karte im offiziellen Update-Menü. Vorher: ROM-Backup im Service-Modus und Sicherung der Kameraeinstellungen. Ohne Backup kein Flash.</p>
+
+<h2>Wenn es soweit ist</h2>
+<p>Hier stehen dann die Datei, die SHA-256-Prüfsumme und die Schritt-für-Schritt-Anleitung. Fragen vorher: <a href="https://holmebengt.com">holmebengt.com</a>.</p>
+
+<footer>
+  Holme Bengt Heil · Kein Angebot von Panasonic, keine freigegebene Firmware. Nur für DMC-G81 mit Modellcode MC361.
+</footer>
+</div>
+</body>
+</html>
