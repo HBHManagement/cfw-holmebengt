@@ -216,13 +216,13 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
   position: sticky;
   top: 71px;
   height: calc(100vh - 71px);
-  min-height: 540px;
+  min-height: 380px;
   overflow: clip;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 20px 24px 28px;
+  justify-content: center;
+  padding: 12px 24px 20px;
 }
 
 .stage-status-bar {
@@ -270,7 +270,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 
 .photo-stage {
   position: relative;
-  width: min(820px, 100%, calc(56vh * 16 / 9));
+  width: min(1480px, 100%, calc((100vh - 130px) * 16 / 9));
   aspect-ratio: 16 / 9;
   display: flex;
   align-items: center;
@@ -533,8 +533,8 @@ html.js .reveal.revealed { opacity: 1; }
 @media (max-width: 520px) {
   .hero { padding-top: 34px; }
   .hero-sub { font-size: 15.5px; }
-  .camera-viewport { padding: 14px 12px 20px; min-height: 490px; }
-  .photo-stage { width: 100%; }
+  .camera-viewport { padding: 14px 8px 20px; min-height: 0; }
+  .photo-stage { width: 165%; flex: 0 0 auto; }
   .stage-status-bar { padding: 8px 12px; gap: 10px; }
   .stage-phase { font-size: 10px; }
   .stage-pill { padding: 7px 11px; font-size: 11px; }

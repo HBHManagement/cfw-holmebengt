@@ -42,66 +42,17 @@
   <header class="hero shell">
     <p class="eyebrow" data-i18n="heroEyebrow">Panasonic Lumix DMC-G81 · V1.60</p>
     <h1><span data-i18n="heroTitleLead">Aufnahmelimit</span> <em data-i18n="heroTitleAccent">entfernt.</em></h1>
-    <p class="hero-sub" data-i18n="heroSub">Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene. Scrolle nach unten, um die Kamera zu drehen und in das Firmware-Display zu zoomen.</p>
-    <div class="hero-meta">
-      <span class="meta-pill" data-i18n="metaBadge1">4 Bytes · 0x800BF4A0</span>
-      <span class="meta-pill" data-i18n="metaBadge2">Akku-raus-persistent</span>
-      <span class="meta-pill" data-i18n="metaBadge3">Zero Binaries · Open Research</span>
-    </div>
+    <p class="hero-sub" data-i18n="heroSub">Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene. Scrolle nach unten, um die Kamera zu drehen.</p>
     <div class="scroll-cue" aria-hidden="true"><span></span><span></span></div>
   </header>
 
   <!-- Scroll-Driven 3D Camera Stage -->
   <section class="camera-stage" id="camera-stage" aria-label="Interactive Lumix DMC-G81 3D Showcase">
     <div class="camera-viewport">
-      <div class="stage-status-bar shell">
-        <span class="stage-phase" id="stage-phase" data-i18n="phaseFront">01 · Vorderansicht</span>
-        <div class="stage-progress-track" aria-hidden="true">
-          <div class="stage-progress-fill" id="stage-progress-fill"></div>
-        </div>
-        <span class="stage-percent" id="stage-percent">0%</span>
-      </div>
-
       <div class="camera-scene" id="camera-scene">
         <div class="photo-stage" id="photo-stage">
           <canvas id="g81-canvas" class="g81-canvas" width="960" height="540" aria-label="Interactive Lumix DMC-G81 180-degree turntable"></canvas>
-
-          <!-- Optional 4K HUD Overlay (strictly #A28CF3 accent, shown when 4K HUD pill is active) -->
-          <div class="hud-overlay" id="hud-overlay" aria-hidden="true">
-            <div class="hud-top">
-              <span class="hud-rec"><i class="rec-pip"></i> REC 00:42:18</span>
-              <span class="hud-mode">4K 25p 100M</span>
-            </div>
-            <div class="hud-center">
-              <div class="hud-reticle"></div>
-              <div class="hud-limit-badge">
-                <span class="limit-struck">29:59</span>
-                <span class="limit-open" data-i18n="hudRemaining">3h 22m verbleibend</span>
-              </div>
-            </div>
-            <div class="hud-bottom">
-              <div class="hud-exposure">
-                <span>M</span>
-                <span>F3.5</span>
-                <span>1/50</span>
-                <span>ISO 400</span>
-              </div>
-              <div class="hud-audio" aria-hidden="true">
-                <span>L <i class="meter-l"></i></span>
-                <span>R <i class="meter-r"></i></span>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
-
-      <!-- Interactive Pill Bar -->
-      <div class="stage-controls" role="group" aria-label="Camera View Controls">
-        <button type="button" class="stage-pill is-active" data-preset="front" data-i18n="ctrlFront">Front</button>
-        <button type="button" class="stage-pill" data-preset="side" data-i18n="ctrlSide">90°</button>
-        <button type="button" class="stage-pill" data-preset="back" data-i18n="ctrlBack">Rückseite</button>
-        <button type="button" class="stage-pill" data-preset="lcd" data-i18n="ctrlFirmware">Display-Zoom</button>
-        <button type="button" class="stage-pill" data-preset="hud" data-i18n="ctrlHud">4K HUD</button>
       </div>
     </div>
   </section>

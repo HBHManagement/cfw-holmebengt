@@ -25,7 +25,7 @@ const T = {
     heroEyebrow: 'Panasonic Lumix DMC-G81 · V1.60',
     heroTitleLead: 'Aufnahmelimit',
     heroTitleAccent: 'entfernt.',
-    heroSub: 'Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene. Scrolle nach unten, um die Kamera zu drehen und in das Firmware-Display zu zoomen.',
+    heroSub: 'Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene. Scrolle nach unten, um die Kamera zu drehen.',
     metaBadge1: '4 Bytes · 0x800BF4A0',
     metaBadge2: 'Akku-raus-persistent',
     metaBadge3: 'Zero Binaries · Open Research',
@@ -83,7 +83,7 @@ const T = {
     heroEyebrow: 'Panasonic Lumix DMC-G81 · V1.60',
     heroTitleLead: 'Recording limit',
     heroTitleAccent: 'lifted.',
-    heroSub: 'A single 4-byte patch permanently removes the European 29:59 video recording limit at the firmware level. Scroll down to rotate the camera and zoom straight into the custom firmware display.',
+    heroSub: 'A single 4-byte patch permanently removes the European 29:59 video recording limit at the firmware level. Scroll down to rotate the camera.',
     metaBadge1: '4 Bytes · 0x800BF4A0',
     metaBadge2: 'Battery-pull persistent',
     metaBadge3: 'Zero Binaries · Open Research',
@@ -303,47 +303,33 @@ function initCameraStage() {
     }
 
     var idx = 0;
-    var zoom = 1;
-    var tx = 0;
-    var ty = 0;
     var hdAlpha = 0;
 
-    if (p <= 0.66) {
-      // Smooth continuous 180-deg turntable rotation across all 72 video frames
-      var tRot = easeInOutSine(p / 0.66);
-      idx = Math.round(tRot * (totalFrames - 1));
-    } else {
-      idx = totalFrames - 1;
-      var maxZoom = window.innerWidth <= 520 ? 2.15 : 2.65;
-      var tZoom = easeInOutCubic(clamp((p - 0.66) / 0.22, 0, 1));
-      zoom = 1 + (maxZoom - 1) * tZoom;
-      // Blend smoothly into full-res g81-rear.png so HolmeBengtCFW Ver.1.6 stays razor-sharp
-      hdAlpha = clamp((p - 0.66) / 0.10, 0, 1);
-      // Center LCD (45.1%, 62.6%) to viewport center (50%, 50%)
-      tx = 4.9 * tZoom;
-      ty = -12.6 * tZoom;
+    // 180-deg turntable across all 72 frames, then settle on the final frame
+    var tRot = easeInOutSine(clamp(p / 0.88, 0, 1));
+    idx = Math.round(tRot * (totalFrames - 1));
+    if (p > 0.88) {
+      // Blend into the full-res rear render so HolmeBengtCFW stays razor-sharp
+      hdAlpha = clamp((p - 0.88) / 0.08, 0, 1);
     }
 
     if (idx !== lastDrawnIdx || Math.abs(hdAlpha - lastHdAlpha) > 0.01) {
       drawFrame(idx, hdAlpha);
     }
 
-    canvas.style.transform =
-      'translate3d(' + tx.toFixed(2) + '%, ' + ty.toFixed(2) + '%, 0) scale(' + zoom.toFixed(4) + ')';
-
-    if (p < 0.70 && hudMode) {
+    if (p < 0.86 && hudMode) {
       setHud(false);
     }
 
     var nextPhase = 'phaseFront';
     var nextPreset = 'front';
-    if (p >= 0.72) {
+    if (p >= 0.88) {
       nextPhase = hudMode ? 'phaseHud' : 'phaseLcd';
       nextPreset = hudMode ? 'hud' : 'lcd';
-    } else if (p >= 0.56) {
+    } else if (p >= 0.62) {
       nextPhase = 'phaseRotate';
       nextPreset = 'back';
-    } else if (p >= 0.22) {
+    } else if (p >= 0.28) {
       nextPhase = 'phaseSide';
       nextPreset = 'side';
     }
