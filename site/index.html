@@ -1,68 +1,201 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumix G81 CFW — 99:59 statt 29:59</title>
-<meta name="description" content="Custom Firmware für die Panasonic Lumix DMC-G81 (MC361). Aufnahmelimit 29:59 → 99:59.">
-<style>
-  :root{--bg:#0b0c0d;--panel:#131517;--line:#24282c;--text:#e9e7e2;--muted:#8f959b;--accent:#ffb020;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;padding:0 20px 64px}
-  .wrap{max-width:680px;margin:0 auto}
-  header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
-  .eyebrow{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
-  h1{font-size:clamp(30px,7vw,44px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 12px;font-weight:650}
-  h1 span{color:var(--muted)}
-  .lead{color:var(--muted);margin:0}
-  .badge{display:inline-flex;align-items:center;gap:8px;margin-top:22px;border:1px solid #4a3a12;background:#1d1710;color:var(--accent);font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
-  .badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block}
-  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:32px 0;border-radius:12px;overflow:hidden}
-  .facts div{background:var(--panel);padding:18px 16px}
-  .facts dt{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-  .facts dd{margin:0;font-size:19px;font-weight:600}
-  .facts dd small{display:block;font:400 12px/1.4 var(--mono);color:var(--muted);margin-top:4px}
-  h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);font-weight:600;margin:40px 0 14px}
-  .soon{border:1px dashed var(--line);border-radius:12px;padding:20px 22px;color:var(--muted)}
-  .soon b{display:block;color:var(--text);font-size:18px;margin-bottom:4px}
-  p{margin:0 0 12px}
-  footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:#6d7379;font-size:13px;line-height:1.7}
-  a{color:var(--accent)}
-  code{font:400 13px/1.6 var(--mono);background:var(--panel);border:1px solid var(--line);padding:2px 6px;border-radius:5px;color:var(--text)}
-  @media(max-width:520px){.facts{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumix DMC-G81 CFW — cfw.holmebengt.com</title>
+  <meta property="og:title" content="Lumix DMC-G81 CFW — cfw.holmebengt.com">
+  <meta property="og:description" content="4-Byte Custom Firmware Patch für die Panasonic Lumix DMC-G81 (V1.60): 29:59-Aufnahmelimit dauerhaft entfernt. Open-Source-Dokumentation ohne Firmware-Downloads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cfw.holmebengt.com">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Lumix DMC-G81 CFW — cfw.holmebengt.com">
+  <meta name="twitter:description" content="4-Byte Custom Firmware Patch für die Panasonic Lumix DMC-G81 (V1.60): 29:59-Aufnahmelimit dauerhaft entfernt.">
+  <link rel="canonical" href="https://cfw.holmebengt.com">
+  <meta name="description" content="Lumix DMC-G81 V1.60 Custom Firmware — 29:59-Aufnahmelimit dauerhaft mit einem 4-Byte-Patch entfernt. Open-Source-Dokumentation &amp; Tools von Holme Bengt.">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-black-32.png" id="favicon-32">
+  <link rel="icon" type="image/png" sizes="180x180" href="favicon-black-180.png" id="favicon-180">
+  <script>document.documentElement.classList.add('js');!function(){var t=document.documentElement.getAttribute('data-theme')||localStorage.getItem('hb-theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);if(t==='dark'){var f32=document.getElementById('favicon-32'),f180=document.getElementById('favicon-180');if(f32)f32.href='favicon-white-32.png';if(f180)f180.href='favicon-white-180.png';}}()</script>
+  <link rel="preload" href="fonts/cabinet-grotesk-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/frames/frame_0001.webp" as="image">
+  <link rel="preload" href="assets/g81-rear.png" as="image">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow">Custom Firmware · Panasonic Lumix</p>
-  <h1>Lumix G81<br><span>99:59 statt 29:59</span></h1>
-  <p class="lead">Gepatchter Firmware-Container für die DMC-G81 (MC361). Kein Hardware-Eingriff, Flash über die SD-Karte.</p>
-  <div class="badge"><i></i>In Arbeit — Download folgt</div>
-</header>
+  <div class="bg-grain" aria-hidden="true"></div>
 
-<dl class="facts">
-  <div><dt>Limit</dt><dd>99:59<small>vorher 29:59</small></dd></div>
-  <div><dt>Basis</dt><dd>V1.6 → v1.7<small>Container unsigniert</small></dd></div>
-  <div><dt>Datei</dt><dd>76,7 MB<small>MC361.upd</small></dd></div>
-</dl>
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="https://holmebengt.com"><img src="logo-nav.png" alt="HB" class="nav-logo-img"><img src="logo-nav-dark.png" alt="HB" class="nav-logo-img-light"></a>
+      <div class="nav-controls">
+        <button class="theme-btn" onclick="toggleTheme()" aria-label="Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-btn" onclick="toggleLang()" aria-label="Language"><span id="lang-flag"></span><span id="lang-label"></span></button>
+      </div>
+    </div>
+  </nav>
 
-<h2>Status</h2>
-<div class="soon">
-  <b>Download noch nicht freigeschaltet</b>
-  Die Firmware wird erst veröffentlicht, wenn der Flash am Gerät verifiziert ist. Bis dahin gibt es hier keine Datei — keine halbe Sache.
-</div>
+  <!-- Hero -->
+  <header class="hero shell">
+    <p class="eyebrow" data-i18n="heroEyebrow">Panasonic Lumix DMC-G81 · V1.60</p>
+    <h1><span data-i18n="heroTitleLead">Aufnahmelimit</span> <em data-i18n="heroTitleAccent">entfernt.</em></h1>
+    <p class="hero-sub" data-i18n="heroSub">Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene. Scrolle nach unten, um die Kamera zu drehen und in das Firmware-Display zu zoomen.</p>
+    <div class="hero-meta">
+      <span class="meta-pill" data-i18n="metaBadge1">4 Bytes · 0x800BF4A0</span>
+      <span class="meta-pill" data-i18n="metaBadge2">Akku-raus-persistent</span>
+      <span class="meta-pill" data-i18n="metaBadge3">Zero Binaries · Open Research</span>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span></span><span></span></div>
+  </header>
 
-<h2>Was es macht</h2>
-<p>Die DMC-G81 bricht Videoaufnahmen bei 29:59 ab. Ein gepatchtes Limit im <code>program</code>-Modul hebt die Grenze auf 99:59 — PAL und NTSC, ohne Änderung an der Hardware.</p>
-<p>Der Flash läuft über die SD-Karte im offiziellen Update-Menü. Vorher: ROM-Backup im Service-Modus und Sicherung der Kameraeinstellungen. Ohne Backup kein Flash.</p>
+  <!-- Scroll-Driven 3D Camera Stage -->
+  <section class="camera-stage" id="camera-stage" aria-label="Interactive Lumix DMC-G81 3D Showcase">
+    <div class="camera-viewport">
+      <div class="stage-status-bar shell">
+        <span class="stage-phase" id="stage-phase" data-i18n="phaseFront">01 · Vorderansicht</span>
+        <div class="stage-progress-track" aria-hidden="true">
+          <div class="stage-progress-fill" id="stage-progress-fill"></div>
+        </div>
+        <span class="stage-percent" id="stage-percent">0%</span>
+      </div>
 
-<h2>Wenn es soweit ist</h2>
-<p>Hier stehen dann die Datei, die SHA-256-Prüfsumme und die Schritt-für-Schritt-Anleitung. Fragen vorher: <a href="https://holmebengt.com">holmebengt.com</a>.</p>
+      <div class="camera-scene" id="camera-scene">
+        <div class="photo-stage" id="photo-stage">
+          <canvas id="g81-canvas" class="g81-canvas" width="960" height="540" aria-label="Interactive Lumix DMC-G81 180-degree turntable"></canvas>
 
-<footer>
-  Holme Bengt Heil · Kein Angebot von Panasonic, keine freigegebene Firmware. Nur für DMC-G81 mit Modellcode MC361.
-</footer>
-</div>
+          <!-- Optional 4K HUD Overlay (strictly #A28CF3 accent, shown when 4K HUD pill is active) -->
+          <div class="hud-overlay" id="hud-overlay" aria-hidden="true">
+            <div class="hud-top">
+              <span class="hud-rec"><i class="rec-pip"></i> REC 00:42:18</span>
+              <span class="hud-mode">4K 25p 100M</span>
+            </div>
+            <div class="hud-center">
+              <div class="hud-reticle"></div>
+              <div class="hud-limit-badge">
+                <span class="limit-struck">29:59</span>
+                <span class="limit-open" data-i18n="hudRemaining">3h 22m verbleibend</span>
+              </div>
+            </div>
+            <div class="hud-bottom">
+              <div class="hud-exposure">
+                <span>M</span>
+                <span>F3.5</span>
+                <span>1/50</span>
+                <span>ISO 400</span>
+              </div>
+              <div class="hud-audio" aria-hidden="true">
+                <span>L <i class="meter-l"></i></span>
+                <span>R <i class="meter-r"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Pill Bar -->
+      <div class="stage-controls" role="group" aria-label="Camera View Controls">
+        <button type="button" class="stage-pill is-active" data-preset="front" data-i18n="ctrlFront">Front</button>
+        <button type="button" class="stage-pill" data-preset="side" data-i18n="ctrlSide">90°</button>
+        <button type="button" class="stage-pill" data-preset="back" data-i18n="ctrlBack">Rückseite</button>
+        <button type="button" class="stage-pill" data-preset="lcd" data-i18n="ctrlFirmware">Display-Zoom</button>
+        <button type="button" class="stage-pill" data-preset="hud" data-i18n="ctrlHud">4K HUD</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Editorial Content -->
+  <main class="shell">
+    <!-- Key Facts Grid -->
+    <section class="section reveal">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="factsEyebrow">Technische Fakten</p>
+        <h2 data-i18n="factsTitle">Minimaler Eingriff. Volle Kontrolle.</h2>
+        <p class="section-lead" data-i18n="factsLead">Statt ganzer Firmware-Pakete ändert dieser Patch genau eine einzige 4-Byte-Instruktion im Recording-Timer — alles andere bleibt 100 % Panasonic-Original.</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="fact-card">
+          <span class="fact-k" data-i18n="fk1">01 · PATCH</span>
+          <h3 data-i18n="f1Title">4 Bytes</h3>
+          <p data-i18n="f1Desc">Ein einziger Hook bei 0x800BF4A0 (10 B5 FF F7 zu 00 20 70 47). Menüs, AF, IBIS und Bildqualität bleiben unangetastet.</p>
+        </article>
+        <article class="fact-card">
+          <span class="fact-k" data-i18n="fk2">02 · PERSISTENZ</span>
+          <h3 data-i18n="f2Title">Dauerhaft</h3>
+          <p data-i18n="f2Desc">Einmal sauber geflasht, überlebt die Freischaltung jeden Neustart und kompletten Akku-Wechsel ohne USB-Verbindung.</p>
+        </article>
+        <article class="fact-card">
+          <span class="fact-k" data-i18n="fk3">03 · VERIFIKATION</span>
+          <h3 data-i18n="f3Title">Verifiziert</h3>
+          <p data-i18n="f3Desc">Echtzeit-validiert auf echter EU DMC-G81 V1.60 sowie vollständig über alle 24 Sektionen in nativer ARM-Unicorn-Emulation geprüft.</p>
+        </article>
+        <article class="fact-card">
+          <span class="fact-k" data-i18n="fk4">04 · ARCHITEKTUR</span>
+          <h3 data-i18n="f4Title">Open Research</h3>
+          <p data-i18n="f4Desc">Keine geleakten AES-Keys, keine urheberrechtlich geschützten .bin-Dateien — nur nachvollziehbare Analyse und Python-Werkzeuge.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3-Step Overview -->
+    <section class="section reveal">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="stepsEyebrow">Ablauf</p>
+        <h2 data-i18n="stepsTitle">Wie es funktioniert</h2>
+        <p class="section-lead" data-i18n="stepsLead">Jeder Nutzer lädt das Original-Update direkt bei Panasonic und wendet die Dokumentation lokal auf dem eigenen Rechner an.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="step-card">
+          <span class="step-num">01</span>
+          <h3 data-i18n="s1Title">Original-Update laden</h3>
+          <p data-i18n="s1Desc">Offizielle G81__V16.bin direkt vom Panasonic Support herunterladen und SHA-256-Prüfsumme verifizieren.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">02</span>
+          <h3 data-i18n="s2Title">Lokal patchen &amp; prüfen</h3>
+          <p data-i18n="s2Desc">Den 4-Byte-Patch bei 0x800BF4A0 anwenden und alle 24 Sektionen inklusive Prüfsumme offline validieren.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">03</span>
+          <h3 data-i18n="s3Title">RAM-Bypass &amp; SD-Flash</h3>
+          <p data-i18n="s3Desc">Flüchtigen Signatur-Bypass im Service-RAM setzen (0x01D9A6CC: 1 zu 0) und regulär über den SD-Updater als G80__V17.bin flashen.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Legal Notice & Open-Source CTA -->
+    <section class="cta-block reveal">
+      <div class="cta-inner">
+        <span class="eyebrow" data-i18n="ctaEyebrow">Rechtlicher Hinweis &amp; Quellcode</span>
+        <h2 data-i18n="ctaTitle">Keine Firmware-Binaries. Keine Keys.</h2>
+        <p data-i18n="ctaDesc">Aus urheberrechtlichen Gründen hostet cfw.holmebengt.com ausdrücklich keine fertigen Panasonic .bin-Dateien und keine Entschlüsselungsschlüssel. Dokumentiert werden ausschließlich Analyse, RAM-Protokoll und reproduzierbare Verifikation.</p>
+        <div class="cta-actions">
+          <a class="button" href="https://github.com/HBHManagement/lumix-g81-recording-limit-hack" target="_blank" rel="noopener noreferrer" data-i18n="ctaBtnRepo">GitHub Repository</a>
+          <a class="button ghost" href="https://blog.holmebengt.com" data-i18n="ctaBtnBlog">Blog</a>
+          <a class="button ghost" href="https://holmebengt.com" data-i18n="ctaBtnHub">holmebengt.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-brand">Holme Bengt</span>
+      <div class="footer-links">
+        <a href="https://holmebengt.com/impressum" data-i18n="impressum" data-i18n-href="impressumHref">Impressum</a>
+        <span class="dot"></span>
+        <a href="https://holmebengt.com/agb" data-i18n="agb" data-i18n-href="agbHref">AGB</a>
+        <span class="dot"></span>
+        <a href="https://holmebengt.com/datenschutz" data-i18n="datenschutz" data-i18n-href="datenschutzHref">Datenschutz</a>
+      </div>
+      <span class="footer-copy">&copy; 2026</span>
+    </div>
+  </footer>
+
+  <script src="script.js?v=6"></script>
 </body>
 </html>
