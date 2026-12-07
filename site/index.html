@@ -43,7 +43,6 @@
     <p class="eyebrow" data-i18n="heroEyebrow">Panasonic Lumix DMC-G81 · V1.60</p>
     <h1><span data-i18n="heroTitleLead">Aufnahmelimit</span> <em data-i18n="heroTitleAccent">entfernt.</em></h1>
     <p class="hero-sub" data-i18n="heroSub">Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene. Scrolle nach unten, um die Kamera zu drehen.</p>
-    <div class="scroll-cue" aria-hidden="true"><span></span><span></span></div>
   </header>
 
   <!-- Scroll-Driven 3D Camera Stage -->
@@ -59,62 +58,12 @@
 
   <!-- Main Editorial Content -->
   <main class="shell">
-    <!-- Key Facts Grid -->
+    <!-- Story -->
     <section class="section reveal">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="factsEyebrow">Technische Fakten</p>
-        <h2 data-i18n="factsTitle">Minimaler Eingriff. Volle Kontrolle.</h2>
-        <p class="section-lead" data-i18n="factsLead">Statt ganzer Firmware-Pakete ändert dieser Patch genau eine einzige 4-Byte-Instruktion im Recording-Timer — alles andere bleibt 100 % Panasonic-Original.</p>
-      </div>
-
-      <div class="grid-4">
-        <article class="fact-card">
-          <span class="fact-k" data-i18n="fk1">01 · PATCH</span>
-          <h3 data-i18n="f1Title">4 Bytes</h3>
-          <p data-i18n="f1Desc">Ein einziger Hook bei 0x800BF4A0 (10 B5 FF F7 zu 00 20 70 47). Menüs, AF, IBIS und Bildqualität bleiben unangetastet.</p>
-        </article>
-        <article class="fact-card">
-          <span class="fact-k" data-i18n="fk2">02 · PERSISTENZ</span>
-          <h3 data-i18n="f2Title">Dauerhaft</h3>
-          <p data-i18n="f2Desc">Einmal sauber geflasht, überlebt die Freischaltung jeden Neustart und kompletten Akku-Wechsel ohne USB-Verbindung.</p>
-        </article>
-        <article class="fact-card">
-          <span class="fact-k" data-i18n="fk3">03 · VERIFIKATION</span>
-          <h3 data-i18n="f3Title">Verifiziert</h3>
-          <p data-i18n="f3Desc">Echtzeit-validiert auf echter EU DMC-G81 V1.60 sowie vollständig über alle 24 Sektionen in nativer ARM-Unicorn-Emulation geprüft.</p>
-        </article>
-        <article class="fact-card">
-          <span class="fact-k" data-i18n="fk4">04 · ARCHITEKTUR</span>
-          <h3 data-i18n="f4Title">Open Research</h3>
-          <p data-i18n="f4Desc">Keine geleakten AES-Keys, keine urheberrechtlich geschützten .bin-Dateien — nur nachvollziehbare Analyse und Python-Werkzeuge.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 3-Step Overview -->
-    <section class="section reveal">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="stepsEyebrow">Ablauf</p>
-        <h2 data-i18n="stepsTitle">Wie es funktioniert</h2>
-        <p class="section-lead" data-i18n="stepsLead">Jeder Nutzer lädt das Original-Update direkt bei Panasonic und wendet die Dokumentation lokal auf dem eigenen Rechner an.</p>
-      </div>
-
-      <div class="grid-3">
-        <article class="step-card">
-          <span class="step-num">01</span>
-          <h3 data-i18n="s1Title">Original-Update laden</h3>
-          <p data-i18n="s1Desc">Offizielle G81__V16.bin direkt vom Panasonic Support herunterladen und SHA-256-Prüfsumme verifizieren.</p>
-        </article>
-        <article class="step-card">
-          <span class="step-num">02</span>
-          <h3 data-i18n="s2Title">Lokal patchen &amp; prüfen</h3>
-          <p data-i18n="s2Desc">Den 4-Byte-Patch bei 0x800BF4A0 anwenden und alle 24 Sektionen inklusive Prüfsumme offline validieren.</p>
-        </article>
-        <article class="step-card">
-          <span class="step-num">03</span>
-          <h3 data-i18n="s3Title">RAM-Bypass &amp; SD-Flash</h3>
-          <p data-i18n="s3Desc">Flüchtigen Signatur-Bypass im Service-RAM setzen (0x01D9A6CC: 1 zu 0) und regulär über den SD-Updater als G80__V17.bin flashen.</p>
-        </article>
+      <div class="story-text">
+        <p>Today i finally got to the point where my Lumix G81 now records for longer than the 30 min limit. Proof is in the photo. This is a RAM write and only persists as long as you dont turn off the camera. (working on a permanent solution)</p>
+        <p>I have another giant breakthrough. I cracked the encryption key for the firmware and i will continue with trying to create my own Custom Firmware that eliminates the 30 min limit. i now can sign my own firmware with this encryption key. i will also try to make a public git repository available for all of you who want to do this themselves. so now the 30 min recording limit on the G81 is finally cracked!</p>
+        <p>a huge thanks to <a href="https://www.reddit.com/user/frxncyy_/" target="_blank" rel="noopener noreferrer">u/frxncyy_</a> who has a lot of practice in creating his own CFW and helped me by providing information about his process.</p>
       </div>
     </section>
 

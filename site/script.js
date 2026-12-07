@@ -226,7 +226,7 @@ function initCameraStage() {
   }
 
   function sizeCanvas() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min((window.devicePixelRatio || 1) * 1.35, 3);
     var rect = canvas.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
     var tw = Math.round(rect.width * dpr);
@@ -291,8 +291,9 @@ function initCameraStage() {
   function update() {
     ticking = false;
     var rect = stage.getBoundingClientRect();
-    var scrollable = Math.max(1, stage.offsetHeight - window.innerHeight);
-    var p = reducedMotion ? 0.66 : clamp(-rect.top / scrollable, 0, 1);
+    var startOffset = window.innerHeight * 0.3;
+    var scrollable = Math.max(1, stage.offsetHeight - window.innerHeight + startOffset);
+    var p = reducedMotion ? 0.66 : clamp((startOffset - rect.top) / scrollable, 0, 1);
 
     if (fillEl) fillEl.style.width = (p * 100).toFixed(1) + '%';
     if (pctEl) pctEl.textContent = Math.round(p * 100) + '%';
@@ -306,24 +307,24 @@ function initCameraStage() {
     var hdAlpha = 0;
 
     // 180-deg turntable across all 72 frames, then settle on the final frame
-    var tRot = easeInOutSine(clamp(p / 0.88, 0, 1));
+    var tRot = easeInOutSine(clamp(p / 0.92, 0, 1));
     idx = Math.round(tRot * (totalFrames - 1));
-    if (p > 0.88) {
+    if (p > 0.92) {
       // Blend into the full-res rear render so HolmeBengtCFW stays razor-sharp
-      hdAlpha = clamp((p - 0.88) / 0.08, 0, 1);
+      hdAlpha = clamp((p - 0.92) / 0.07, 0, 1);
     }
 
     if (idx !== lastDrawnIdx || Math.abs(hdAlpha - lastHdAlpha) > 0.01) {
       drawFrame(idx, hdAlpha);
     }
 
-    if (p < 0.86 && hudMode) {
+    if (p < 0.9 && hudMode) {
       setHud(false);
     }
 
     var nextPhase = 'phaseFront';
     var nextPreset = 'front';
-    if (p >= 0.88) {
+    if (p >= 0.92) {
       nextPhase = hudMode ? 'phaseHud' : 'phaseLcd';
       nextPreset = hudMode ? 'hud' : 'lcd';
     } else if (p >= 0.62) {
