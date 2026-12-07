@@ -562,7 +562,7 @@ html.js .reveal.revealed { opacity: 1; }
 
 /* ── Demo Video ── */
 .demo-section {
-  padding: 34px 24px 10px;
+  padding: 34px 24px 0;
 }
 .demo-inner {
   max-width: 1040px;
@@ -577,7 +577,7 @@ html.js .reveal.revealed { opacity: 1; }
 }
 .demo-frame {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   border-radius: 0;
   overflow: hidden;
   background: #1E1E1C;
@@ -592,6 +592,6 @@ html.js .reveal.revealed { opacity: 1; }
   background: #1E1E1C;
 }
 @media (max-width: 700px) {
-  .demo-section { padding: 26px 16px 6px; }
+  .demo-section { padding: 26px 16px 0; }
   .demo-inner h2 { margin-bottom: 16px; }
 }
