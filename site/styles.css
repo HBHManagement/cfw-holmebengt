@@ -536,10 +536,10 @@ html.js .reveal.revealed { opacity: 1; }
   .hero-meta { gap: 6px; }
   .meta-pill { font-size: 11px; padding: 5px 11px; }
   .camera-stage { height: 140vh; margin-top: 20px; }
-  .camera-viewport { height: auto; padding: 28px 2px 14px; }
+  .camera-viewport { height: calc(100dvh - var(--nav-h)); padding: 0 2px 0; justify-content: center; }
   .photo-stage { width: 100%; }
   .g81-canvas { transform: scale(1.45); }
-  .stage-dock { margin-top: 38px; }
+  .stage-dock { margin-top: 38px; flex: 0 0 auto; }
   .demo-section { margin-top: 0; padding-top: 14px; }
   .stage-dock {
     padding: 5px 10px 5px 5px;
