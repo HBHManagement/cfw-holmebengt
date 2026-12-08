@@ -235,7 +235,11 @@ function initCameraStage() {
     var navH = 71;
     var vpH = viewport ? viewport.offsetHeight : (window.innerHeight - navH);
     var startTop = navH + Math.min(100, window.innerHeight * 0.12);
-    var endTop = navH - Math.max(1, stage.offsetHeight - vpH);
+    if (viewport) {
+      var computedTop = parseFloat(window.getComputedStyle(viewport).top);
+      if (!isNaN(computedTop)) startTop = computedTop;
+    }
+    var endTop = startTop - Math.max(1, stage.offsetHeight - vpH);
     return { startTop: startTop, endTop: endTop, span: Math.max(1, startTop - endTop) };
   }
 

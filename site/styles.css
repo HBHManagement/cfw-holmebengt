@@ -536,7 +536,12 @@ html.js .reveal.revealed { opacity: 1; }
   .hero-meta { gap: 6px; }
   .meta-pill { font-size: 11px; padding: 5px 11px; }
   .camera-stage { height: 140vh; margin-top: 20px; }
-  .camera-viewport { height: calc(100dvh - var(--nav-h)); padding: 0 2px 0; justify-content: center; }
+  .camera-viewport {
+    top: calc(var(--nav-h) + (100dvh - var(--nav-h)) / 2 - (100vw * 9 / 32) - 52px);
+    height: auto;
+    padding: 0 2px 12px;
+    justify-content: center;
+  }
   .photo-stage { width: 100%; }
   .g81-canvas { transform: scale(1.45); }
   .stage-dock { margin-top: 38px; flex: 0 0 auto; }
