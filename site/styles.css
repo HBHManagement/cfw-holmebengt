@@ -162,7 +162,7 @@ nav {
   color: var(--accent-strong);
 }
 .hero-sub {
-  margin: 8px auto 0;
+  margin: 14px auto 0;
   max-width: 620px;
   font-size: clamp(16px, 2vw, 18.5px);
   line-height: 1.55;
@@ -185,7 +185,7 @@ nav {
 }
 .scroll-cue {
   display: block;
-  margin: 4px auto 0; width: 32px; height: 22px; position: relative;
+  margin: 14px auto 0; width: 32px; height: 26px; position: relative;
   border: none; background: transparent; cursor: pointer;
   transition: opacity .45s var(--ease), transform .25s var(--ease);
 }
@@ -209,7 +209,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
   position: relative;
   z-index: 2;
   height: 155vh;
-  margin-top: 24px;
+  margin-top: 44px;
 }
 .camera-viewport {
   position: sticky;
@@ -221,7 +221,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
   align-items: center;
   justify-content: center;
   gap: 0;
-  padding: 20px 4px 16px;
+  padding: 32px 4px 20px;
 }
 
 .camera-scene {
@@ -235,7 +235,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 
 .photo-stage {
   position: relative;
-  width: min(1600px, 100%, calc((100dvh - var(--nav-h) - 140px) * 16 / 9));
+  width: min(1600px, 100%, calc((100dvh - var(--nav-h) - 190px) * 16 / 9));
   aspect-ratio: 16 / 9;
   display: flex;
   align-items: center;
@@ -289,7 +289,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 44px;
+  margin-top: 56px;
   padding: 6px 14px 6px 6px;
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -355,7 +355,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 .demo-section {
   position: relative;
   z-index: 2;
-  padding: 16px 16px 0;
+  padding: 48px 16px 0;
   margin-top: 0;
 }
 .demo-inner {
@@ -413,7 +413,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 /* ═══════════════════════════════════════════════════════════════
    EDITORIAL SECTIONS
    ═══════════════════════════════════════════════════════════════ */
-.section { position: relative; z-index: 2; padding: 24px 0 16px; }
+.section { position: relative; z-index: 2; padding: 72px 0 24px; }
 
 .story-card {
   background: var(--surface);
@@ -452,7 +452,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 
 /* ── Legal & Open-Source CTA Block (DESIGN-SYSTEM §2.3) ── */
 .cta-block {
-  margin: 28px 0 16px;
+  margin: 56px 0 24px;
   border-radius: 26px;
   padding: clamp(32px, 4.8vw, 50px) clamp(24px, 4.5vw, 48px);
   background: linear-gradient(150deg, #F5F2FD 0%, #E7DFFB 100%);
@@ -507,7 +507,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 [data-theme="dark"] .button.ghost:hover { background: rgba(255, 255, 255, .06); }
 
 /* ── Footer (1:1 Design-Kit) ── */
-footer { position: relative; z-index: 2; margin-top: 72px; border-top: 1px solid var(--line); }
+footer { position: relative; z-index: 2; margin-top: 96px; border-top: 1px solid var(--line); }
 .footer-inner {
   max-width: 1200px; margin: auto; padding: 36px 28px;
   display: flex; align-items: center; justify-content: space-between;
@@ -535,7 +535,7 @@ html.js .reveal.revealed { opacity: 1; }
   .hero { padding-top: 24px; }
   .hero-meta { gap: 6px; }
   .meta-pill { font-size: 11px; padding: 5px 11px; }
-  .camera-stage { height: 140vh; margin-top: 12px; }
+  .camera-stage { height: 140vh; margin-top: 20px; }
   .camera-viewport { height: auto; padding: 28px 2px 14px; }
   .photo-stage { width: 100%; }
   .g81-canvas { transform: scale(1.45); }
