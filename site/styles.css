@@ -208,21 +208,21 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 .camera-stage {
   position: relative;
   z-index: 2;
-  height: 170vh;
-  margin-top: -42px;
+  height: 150vh;
+  margin-top: -68px;
 }
 .camera-viewport {
   position: sticky;
   top: var(--nav-h);
-  height: calc(100dvh - var(--nav-h));
-  min-height: 380px;
+  height: min(calc(100dvh - var(--nav-h)), 740px);
+  min-height: 320px;
   overflow: clip;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0;
-  padding: 0 4px 2px;
+  padding: 0 4px 0;
 }
 
 .camera-scene {
@@ -291,7 +291,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: -28px;
+  margin-top: -42px;
   padding: 6px 14px 6px 6px;
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -358,7 +358,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
   position: relative;
   z-index: 2;
   padding: 0 16px 0;
-  margin-top: -48px;
+  margin-top: -82px;
 }
 .demo-inner {
   max-width: var(--max-w);
@@ -537,10 +537,11 @@ html.js .reveal.revealed { opacity: 1; }
   .hero { padding-top: 24px; }
   .hero-meta { gap: 6px; }
   .meta-pill { font-size: 11px; padding: 5px 11px; }
-  .camera-stage { height: 160vh; margin-top: -28px; }
-  .camera-viewport { padding: 0 2px 2px; min-height: 300px; }
+  .camera-stage { height: 145vh; margin-top: -44px; }
+  .camera-viewport { height: min(calc(100dvh - var(--nav-h)), 460px); padding: 0 2px 0; min-height: 260px; }
   .photo-stage { width: 100%; }
   .g81-canvas { transform: scale(1.45); }
+  .demo-section { margin-top: -48px; }
   .stage-dock {
     padding: 5px 10px 5px 5px;
     gap: 10px;
