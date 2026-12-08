@@ -148,7 +148,7 @@ nav {
 /* ── Hero ── */
 .hero {
   text-align: center;
-  padding: clamp(24px, 3.8vh, 42px) 0 4px;
+  padding: clamp(14px, 2.2vh, 26px) 0 0;
 }
 .hero h1 {
   font-size: clamp(38px, 6.2vw, 68px);
@@ -185,7 +185,7 @@ nav {
 }
 .scroll-cue {
   display: block;
-  margin: 18px auto 0; width: 38px; height: 38px; position: relative;
+  margin: 8px auto 0; width: 34px; height: 28px; position: relative;
   border: none; background: transparent; cursor: pointer;
   transition: opacity .45s var(--ease), transform .25s var(--ease);
 }
@@ -208,21 +208,21 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 .camera-stage {
   position: relative;
   z-index: 2;
-  height: 205vh;
-  margin-top: 0;
+  height: 185vh;
+  margin-top: -18px;
 }
 .camera-viewport {
   position: sticky;
   top: var(--nav-h);
   height: calc(100dvh - var(--nav-h));
-  min-height: 440px;
+  min-height: 400px;
   overflow: clip;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 4px 16px 12px;
+  gap: 2px;
+  padding: 0 8px 6px;
 }
 
 .camera-scene {
@@ -237,7 +237,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 
 .photo-stage {
   position: relative;
-  width: min(1320px, 100%, calc((100dvh - var(--nav-h) - 82px) * 16 / 9));
+  width: min(1480px, 100%, calc((100dvh - var(--nav-h) - 44px) * 16 / 9));
   aspect-ratio: 16 / 9;
   display: flex;
   align-items: center;
@@ -253,6 +253,8 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
   width: 100%;
   height: 100%;
   display: block;
+  transform: scale(1.18);
+  transform-origin: center center;
   filter: drop-shadow(0 24px 32px rgba(20, 14, 40, 0.22));
   will-change: contents;
 }
@@ -289,6 +291,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
   display: flex;
   align-items: center;
   gap: 16px;
+  margin-top: -12px;
   padding: 6px 14px 6px 6px;
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -354,7 +357,8 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 .demo-section {
   position: relative;
   z-index: 2;
-  padding: 8px 16px 0;
+  padding: 0 16px 0;
+  margin-top: -16px;
 }
 .demo-inner {
   max-width: var(--max-w);
@@ -533,9 +537,10 @@ html.js .reveal.revealed { opacity: 1; }
   .hero { padding-top: 24px; }
   .hero-meta { gap: 6px; }
   .meta-pill { font-size: 11px; padding: 5px 11px; }
-  .camera-stage { height: 200vh; }
-  .camera-viewport { padding: 8px 12px 18px; min-height: 360px; }
+  .camera-stage { height: 175vh; margin-top: -10px; }
+  .camera-viewport { padding: 0 4px 6px; min-height: 320px; }
   .photo-stage { width: 100%; }
+  .g81-canvas { transform: scale(1.26); }
   .stage-dock {
     padding: 5px 10px 5px 5px;
     gap: 10px;
