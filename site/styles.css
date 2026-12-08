@@ -208,7 +208,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 .camera-stage {
   position: relative;
   z-index: 2;
-  height: 155vh;
+  height: 135vh;
   margin-top: 44px;
 }
 .camera-viewport {
@@ -535,7 +535,7 @@ html.js .reveal.revealed { opacity: 1; }
   .hero { padding-top: 36px; }
   .hero-meta { gap: 6px; }
   .meta-pill { font-size: 11px; padding: 5px 11px; }
-  .camera-stage { height: 140vh; margin-top: 20px; }
+  .camera-stage { height: 110vh; margin-top: 20px; }
   .camera-viewport {
     top: calc(var(--nav-h) + (100dvh - var(--nav-h)) / 2 - (100vw * 9 / 32) - 52px);
     height: auto;
