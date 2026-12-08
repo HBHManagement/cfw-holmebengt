@@ -231,15 +231,49 @@ function initCameraStage() {
     });
   }
 
+  // Measured cumulative visual rotation across frame_0001..frame_0096 (cancels baked-in ease-in/out & 6 trailing hold frames)
+  var FRAME_MOTION_LUT = [
+    0, 0.0023, 0.00533, 0.00989, 0.01587, 0.0226, 0.0302, 0.03828, 0.04733, 0.05682,
+    0.06704, 0.07748, 0.08886, 0.10005, 0.11123, 0.12251, 0.13386, 0.14551, 0.15738, 0.16912,
+    0.18103, 0.19338, 0.20595, 0.21868, 0.23172, 0.24556, 0.25933, 0.27274, 0.28636, 0.29971,
+    0.31262, 0.32564, 0.33875, 0.35188, 0.3659, 0.38019, 0.39419, 0.40993, 0.42554, 0.44156,
+    0.457, 0.47294, 0.48853, 0.50385, 0.52011, 0.53631, 0.55226, 0.56809, 0.58284, 0.59735,
+    0.61162, 0.62613, 0.64027, 0.65414, 0.66719, 0.68036, 0.69333, 0.70655, 0.71938, 0.73223,
+    0.74505, 0.75793, 0.77057, 0.78315, 0.79589, 0.80835, 0.82004, 0.83186, 0.84326, 0.85438,
+    0.86463, 0.87486, 0.88453, 0.89449, 0.90414, 0.91302, 0.92211, 0.93101, 0.93983, 0.94807,
+    0.95648, 0.96446, 0.97136, 0.97753, 0.9831, 0.98773, 0.99109, 0.99422, 0.99685, 0.99806,
+    0.99848, 0.99878, 0.99909, 0.9994, 0.99978, 1
+  ];
+
+  function progressToFrameIndex(u, count) {
+    if (count !== FRAME_MOTION_LUT.length) {
+      return Math.round(u * (count - 1));
+    }
+    if (u <= 0) return 0;
+    if (u >= 1) return count - 1;
+    var lo = 0;
+    var hi = count - 1;
+    while (hi - lo > 1) {
+      var mid = (lo + hi) >> 1;
+      if (FRAME_MOTION_LUT[mid] < u) lo = mid;
+      else hi = mid;
+    }
+    return (u - FRAME_MOTION_LUT[lo]) <= (FRAME_MOTION_LUT[hi] - u) ? lo : hi;
+  }
+
   function getScrollBounds() {
     var navH = 71;
     var vpH = viewport ? viewport.offsetHeight : (window.innerHeight - navH);
-    var startTop = navH + Math.min(100, window.innerHeight * 0.12);
+    var stickyTop = navH;
     if (viewport) {
       var computedTop = parseFloat(window.getComputedStyle(viewport).top);
-      if (!isNaN(computedTop)) startTop = computedTop;
+      if (!isNaN(computedTop)) stickyTop = computedTop;
     }
-    var endTop = startTop - Math.max(1, stage.offsetHeight - vpH);
+    var stageDocTop = stage.getBoundingClientRect().top + window.scrollY;
+    var preStickyGap = Math.max(0, stageDocTop - stickyTop);
+    var leadIn = Math.max(0, Math.min(220, preStickyGap - 20));
+    var startTop = stickyTop + leadIn;
+    var endTop = stickyTop - Math.max(1, stage.offsetHeight - vpH);
     return { startTop: startTop, endTop: endTop, span: Math.max(1, startTop - endTop) };
   }
 
@@ -250,9 +284,9 @@ function initCameraStage() {
   }
 
   function renderProgress(p) {
-    var tRot = easeInOutSine(clamp(p / 0.92, 0, 1));
-    var idx = Math.round(tRot * (totalFrames - 1));
-    var hdAlpha = p > 0.92 ? clamp((p - 0.92) / 0.07, 0, 1) : 0;
+    var tRot = clamp(p, 0, 1);
+    var idx = progressToFrameIndex(tRot, totalFrames);
+    var hdAlpha = tRot > 0.985 ? clamp((tRot - 0.985) / 0.015, 0, 1) : 0;
 
     if (idx !== lastDrawnIdx || Math.abs(hdAlpha - lastHdAlpha) > 0.01) {
       drawFrame(idx, hdAlpha);
@@ -293,7 +327,7 @@ function initCameraStage() {
     var topAbs = stage.getBoundingClientRect().top + window.scrollY;
     var b = getScrollBounds();
     window.scrollTo({
-      top: Math.max(0, topAbs - b.startTop + b.span * targetP),
+      top: targetP <= 0 ? 0 : Math.max(0, topAbs - b.startTop + b.span * targetP),
       behavior: 'smooth'
     });
   }
@@ -303,7 +337,7 @@ function initCameraStage() {
     btn.addEventListener('click', function () {
       var preset = btn.getAttribute('data-preset');
       if (preset === 'front') scrollToProgress(0.0);
-      else if (preset === 'side') scrollToProgress(0.46);
+      else if (preset === 'side') scrollToProgress(0.5);
       else if (preset === 'back') scrollToProgress(1.0);
     });
   });
