@@ -20,20 +20,23 @@
   <link rel="preload" href="fonts/cabinet-grotesk-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/frames/frame_0001.webp" as="image">
   <link rel="preload" href="assets/g81-rear.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <div class="bg-grain" aria-hidden="true"></div>
 
-  <nav>
+  <nav aria-label="Hauptnavigation">
     <div class="nav-inner">
-      <a class="nav-logo" href="https://holmebengt.com"><img src="logo-nav.png" alt="HB" class="nav-logo-img"><img src="logo-nav-dark.png" alt="HB" class="nav-logo-img-light"></a>
+      <a class="nav-logo" href="https://holmebengt.com" aria-label="Holme Bengt Startseite">
+        <img src="logo-nav.png" alt="Holme Bengt" class="nav-logo-img">
+        <img src="logo-nav-dark.png" alt="Holme Bengt" class="nav-logo-img-light">
+      </a>
       <div class="nav-controls">
-        <button class="theme-btn" onclick="toggleTheme()" aria-label="Theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <button class="theme-btn" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Farbschema wechseln" title="Farbschema wechseln">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button class="lang-btn" onclick="toggleLang()" aria-label="Language"><span id="lang-flag"></span><span id="lang-label"></span></button>
+        <button class="lang-btn" id="lang-btn" type="button" onclick="toggleLang()" aria-label="Sprache wechseln" title="Sprache wechseln"><span id="lang-flag"></span><span id="lang-label"></span></button>
       </div>
     </div>
   </nav>
@@ -42,16 +45,34 @@
   <header class="hero shell">
     <p class="eyebrow" data-i18n="heroEyebrow">Panasonic Lumix DMC-G81 · V1.60</p>
     <h1><span data-i18n="heroTitleLead">Aufnahmelimit</span> <em data-i18n="heroTitleAccent">entfernt.</em></h1>
-    <p class="hero-sub" data-i18n="heroSub">Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene. Scrolle nach unten, um die Kamera zu drehen.</p>
-    <div class="scroll-cue" aria-hidden="true"><span></span><span></span></div>
+    <p class="hero-sub" data-i18n="heroSub">Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene. Scrolle nach unten oder ziehe die Kamera, um sie zu drehen.</p>
+    <button class="scroll-cue" id="scroll-cue" type="button" aria-label="Zur 3D-Kamera scrollen"><span></span><span></span></button>
   </header>
 
-  <!-- Scroll-Driven 3D Camera Stage -->
-  <section class="camera-stage" id="camera-stage" aria-label="Interactive Lumix DMC-G81 3D Showcase">
+  <!-- Scroll-Driven & Interactive 3D Camera Stage -->
+  <section class="camera-stage" id="camera-stage" aria-label="Interaktive Lumix DMC-G81 180-Grad-Ansicht">
     <div class="camera-viewport">
       <div class="camera-scene" id="camera-scene">
         <div class="photo-stage" id="photo-stage">
-          <canvas id="g81-canvas" class="g81-canvas" width="960" height="540" aria-label="Interactive Lumix DMC-G81 180-degree turntable"></canvas>
+          <canvas id="g81-canvas" class="g81-canvas" width="1440" height="810" aria-label="Interaktive Lumix DMC-G81 180-Grad-Drehung"></canvas>
+          <div class="stage-loader" id="stage-loader" aria-live="polite">
+            <span class="loader-dot" aria-hidden="true"></span>
+            <span data-i18n="loadingModel">Kamera wird geladen…</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-dock">
+        <div class="stage-controls" role="group" aria-label="Kamera-Ansichten">
+          <button class="stage-pill is-active" type="button" data-preset="front" data-i18n="ctrlFront">Front</button>
+          <button class="stage-pill" type="button" data-preset="side" data-i18n="ctrlSide">90°</button>
+          <button class="stage-pill" type="button" data-preset="back" data-i18n="ctrlBack">Rückseite</button>
+        </div>
+        <div class="stage-status" aria-hidden="true">
+          <div class="stage-progress-track">
+            <div class="stage-progress-fill" id="stage-progress-fill"></div>
+          </div>
+          <span class="stage-angle" id="stage-angle">0°</span>
         </div>
       </div>
     </div>
@@ -60,10 +81,12 @@
   <!-- Demo Video -->
   <section class="demo-section reveal">
     <div class="demo-inner">
-      <span class="eyebrow" data-i18n="demoEyebrow">Rundum</span>
-      <h2 data-i18n="demoTitle">180° in vier Sekunden.</h2>
       <div class="demo-frame">
-        <video src="media/g81-turntable-1080p.mp4" poster="assets/frames/frame_0001.webp" autoplay muted loop playsinline preload="auto"></video>
+        <video id="demo-video" src="media/demo-video.mp4" autoplay muted loop playsinline preload="auto"></video>
+        <button class="video-toggle" id="video-toggle" type="button" aria-label="Video pausieren" title="Play / Pause">
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -72,10 +95,14 @@
   <main class="shell">
     <!-- Story -->
     <section class="section reveal">
-      <div class="story-text">
-        <p>Today i finally got to the point where my Lumix G81 now records for longer than the 30 min limit. Proof is in the photo. This is a RAM write and only persists as long as you dont turn off the camera. (working on a permanent solution)</p>
-        <p>I have another giant breakthrough. I cracked the encryption key for the firmware and i will continue with trying to create my own Custom Firmware that eliminates the 30 min limit. i now can sign my own firmware with this encryption key. i will also try to make a public git repository available for all of you who want to do this themselves. so now the 30 min recording limit on the G81 is finally cracked!</p>
-        <p>a huge thanks to <a href="https://www.reddit.com/user/frxncyy_/" target="_blank" rel="noopener noreferrer">u/frxncyy_</a> who has a lot of practice in creating his own CFW and helped me by providing information about his process.</p>
+      <div class="story-card">
+        <span class="eyebrow" data-i18n="storyEyebrow">Hintergrund</span>
+        <h2 class="story-title" data-i18n="storyTitle">Vom RAM-Proof zum dauerhaften CFW-Patch.</h2>
+        <div class="story-text">
+          <p data-i18n="storyP1">Es ist endlich so weit: Meine Lumix G81 nimmt jetzt länger als das 30-Minuten-Limit auf. Der erste Durchbruch war ein flüchtiger RAM-Write, der bis zum Ausschalten der Kamera hielt.</p>
+          <p data-i18n="storyP2">Kurz darauf folgte der nächste große Meilenstein: Der Verschlüsselungs-Key der Firmware ist geknackt, sodass ich eine eigene Custom Firmware signieren kann, die das 30-Minuten-Aufnahmelimit dauerhaft entfernt. Das zugehörige Git-Repository ist öffentlich für alle, die den Prozess nachvollziehen möchten.</p>
+          <p class="story-thanks"><span data-i18n="storyP3Lead">Ein riesiges Dankeschön an</span> <a href="https://www.reddit.com/user/frxncyy_/" target="_blank" rel="noopener noreferrer">u/frxncyy_</a><span data-i18n="storyP3Tail">, der viel Erfahrung mit eigenen CFWs hat und mich mit wertvollen Infos zu seinem Vorgehen unterstützt hat.</span></p>
+        </div>
       </div>
     </section>
 
@@ -86,7 +113,10 @@
         <h2 data-i18n="ctaTitle">Keine Firmware-Binaries. Keine Keys.</h2>
         <p data-i18n="ctaDesc">Aus urheberrechtlichen Gründen hostet cfw.holmebengt.com ausdrücklich keine fertigen Panasonic .bin-Dateien und keine Entschlüsselungsschlüssel. Dokumentiert werden ausschließlich Analyse, RAM-Protokoll und reproduzierbare Verifikation.</p>
         <div class="cta-actions">
-          <a class="button" href="https://github.com/HBHManagement/lumix-g81-recording-limit-hack" target="_blank" rel="noopener noreferrer" data-i18n="ctaBtnRepo">GitHub Repository</a>
+          <a class="button" href="https://github.com/HBHManagement/lumix-g81-recording-limit-hack" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="ctaBtnRepo">GitHub Repository</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
           <a class="button ghost" href="https://blog.holmebengt.com" data-i18n="ctaBtnBlog">Blog</a>
           <a class="button ghost" href="https://holmebengt.com" data-i18n="ctaBtnHub">holmebengt.com</a>
         </div>
@@ -99,15 +129,15 @@
       <span class="footer-brand">Holme Bengt</span>
       <div class="footer-links">
         <a href="https://holmebengt.com/impressum" data-i18n="impressum" data-i18n-href="impressumHref">Impressum</a>
-        <span class="dot"></span>
+        <span class="dot" aria-hidden="true"></span>
         <a href="https://holmebengt.com/agb" data-i18n="agb" data-i18n-href="agbHref">AGB</a>
-        <span class="dot"></span>
+        <span class="dot" aria-hidden="true"></span>
         <a href="https://holmebengt.com/datenschutz" data-i18n="datenschutz" data-i18n-href="datenschutzHref">Datenschutz</a>
       </div>
       <span class="footer-copy">&copy; 2026</span>
     </div>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

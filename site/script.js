@@ -25,48 +25,22 @@ const T = {
     heroEyebrow: 'Panasonic Lumix DMC-G81 · V1.60',
     heroTitleLead: 'Aufnahmelimit',
     heroTitleAccent: 'entfernt.',
-    heroSub: 'Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene. Scrolle nach unten, um die Kamera zu drehen.',
-    demoEyebrow: 'Rundum',
-    demoTitle: '180° in vier Sekunden.',
+    heroSub: 'Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene. Scrolle nach unten oder ziehe die Kamera, um sie zu drehen.',
     metaBadge1: '4 Bytes · 0x800BF4A0',
     metaBadge2: 'Akku-raus-persistent',
     metaBadge3: 'Zero Binaries · Open Research',
-    loadingModel: '3D-Modell wird geladen...',
-    phaseFront: '01 · Vorderansicht',
-    phaseSide: '02 · 90°-Schwenk',
-    phaseRotate: '03 · Rückseite',
-    phaseLcd: '04 · Display-Zoom',
-    phaseHud: '05 · 4K Live-Ansicht',
-    hudRemaining: '3h 22m verbleibend',
+    loadingModel: 'Kamera wird geladen…',
     ctrlFront: 'Front',
     ctrlSide: '90°',
     ctrlBack: 'Rückseite',
-    ctrlFirmware: 'Display-Zoom',
-    ctrlHud: '4K HUD',
-    factsEyebrow: 'Technische Fakten',
-    factsTitle: 'Minimaler Eingriff. Volle Kontrolle.',
-    factsLead: 'Statt ganzer Firmware-Pakete ändert dieser Patch genau eine einzige 4-Byte-Instruktion im Recording-Timer — alles andere bleibt 100 % Panasonic-Original.',
-    fk1: '01 · PATCH',
-    fk2: '02 · PERSISTENZ',
-    fk3: '03 · VERIFIKATION',
-    fk4: '04 · ARCHITEKTUR',
-    f1Title: '4 Bytes',
-    f1Desc: 'Ein einziger Hook bei 0x800BF4A0 (10 B5 FF F7 zu 00 20 70 47). Menüs, AF, IBIS und Bildqualität bleiben unangetastet.',
-    f2Title: 'Dauerhaft',
-    f2Desc: 'Einmal sauber geflasht, überlebt die Freischaltung jeden Neustart und kompletten Akku-Wechsel ohne USB-Verbindung.',
-    f3Title: 'Verifiziert',
-    f3Desc: 'Echtzeit-validiert auf echter EU DMC-G81 V1.60 sowie vollständig über alle 24 Sektionen in nativer ARM-Unicorn-Emulation geprüft.',
-    f4Title: 'Open Research',
-    f4Desc: 'Keine geleakten AES-Keys, keine urheberrechtlich geschützten .bin-Dateien — nur nachvollziehbare Analyse und Python-Werkzeuge.',
-    stepsEyebrow: 'Ablauf',
-    stepsTitle: 'Wie es funktioniert',
-    stepsLead: 'Jeder Nutzer lädt das Original-Update direkt bei Panasonic und wendet die Dokumentation lokal auf dem eigenen Rechner an.',
-    s1Title: 'Original-Update laden',
-    s1Desc: 'Offizielle G81__V16.bin direkt vom Panasonic Support herunterladen und SHA-256-Prüfsumme verifizieren.',
-    s2Title: 'Lokal patchen & prüfen',
-    s2Desc: 'Den 4-Byte-Patch bei 0x800BF4A0 anwenden und alle 24 Sektionen inklusive Prüfsumme offline validieren.',
-    s3Title: 'RAM-Bypass & SD-Flash',
-    s3Desc: 'Flüchtigen Signatur-Bypass im Service-RAM setzen (0x01D9A6CC: 1 zu 0) und regulär über den SD-Updater als G80__V17.bin flashen.',
+    demoEyebrow: 'Rundum',
+    demoTitle: '180° in vier Sekunden.',
+    storyEyebrow: 'Hintergrund',
+    storyTitle: 'Vom RAM-Proof zum dauerhaften CFW-Patch.',
+    storyP1: 'Es ist endlich so weit: Meine Lumix G81 nimmt jetzt länger als das 30-Minuten-Limit auf. Der erste Durchbruch war ein flüchtiger RAM-Write, der bis zum Ausschalten der Kamera hielt.',
+    storyP2: 'Kurz darauf folgte der nächste große Meilenstein: Der Verschlüsselungs-Key der Firmware ist geknackt, sodass ich eine eigene Custom Firmware signieren kann, die das 30-Minuten-Aufnahmelimit dauerhaft entfernt. Das zugehörige Git-Repository ist öffentlich für alle, die den Prozess nachvollziehen möchten.',
+    storyP3Lead: 'Ein riesiges Dankeschön an',
+    storyP3Tail: ', der viel Erfahrung mit eigenen CFWs hat und mich mit wertvollen Infos zu seinem Vorgehen unterstützt hat.',
     ctaEyebrow: 'Rechtlicher Hinweis & Quellcode',
     ctaTitle: 'Keine Firmware-Binaries. Keine Keys.',
     ctaDesc: 'Aus urheberrechtlichen Gründen hostet cfw.holmebengt.com ausdrücklich keine fertigen Panasonic .bin-Dateien und keine Entschlüsselungsschlüssel. Dokumentiert werden ausschließlich Analyse, RAM-Protokoll und reproduzierbare Verifikation.',
@@ -85,48 +59,22 @@ const T = {
     heroEyebrow: 'Panasonic Lumix DMC-G81 · V1.60',
     heroTitleLead: 'Recording limit',
     heroTitleAccent: 'lifted.',
-    heroSub: 'A single 4-byte patch permanently removes the European 29:59 video recording limit at the firmware level. Scroll down to rotate the camera.',
-    demoEyebrow: 'Turntable',
-    demoTitle: '180° in four seconds.',
+    heroSub: 'A single 4-byte patch permanently removes the European 29:59 video recording limit at the firmware level. Scroll down or drag the camera to rotate it.',
     metaBadge1: '4 Bytes · 0x800BF4A0',
     metaBadge2: 'Battery-pull persistent',
     metaBadge3: 'Zero Binaries · Open Research',
-    loadingModel: 'Loading 3D model...',
-    phaseFront: '01 · Front View',
-    phaseSide: '02 · 90° Turn',
-    phaseRotate: '03 · Rear View',
-    phaseLcd: '04 · Display Zoom',
-    phaseHud: '05 · 4K Live HUD',
-    hudRemaining: '3h 22m remaining',
+    loadingModel: 'Loading camera…',
     ctrlFront: 'Front',
     ctrlSide: '90°',
     ctrlBack: 'Rear',
-    ctrlFirmware: 'Display Zoom',
-    ctrlHud: '4K HUD',
-    factsEyebrow: 'Key Facts',
-    factsTitle: 'Minimal patch. Full control.',
-    factsLead: 'Instead of shipping bloated firmware packages, this patch modifies one single 4-byte instruction in the recording timer — everything else remains 100% stock Panasonic.',
-    fk1: '01 · PATCH',
-    fk2: '02 · PERSISTENCE',
-    fk3: '03 · VERIFICATION',
-    fk4: '04 · ARCHITECTURE',
-    f1Title: '4 Bytes',
-    f1Desc: 'One clean hook at 0x800BF4A0 (10 B5 FF F7 to 00 20 70 47). Menus, AF, IBIS, and image quality stay completely untouched.',
-    f2Title: 'Persistent',
-    f2Desc: 'Once flashed properly, the unlock survives every reboot and full battery removal without needing USB.',
-    f3Title: 'Verified',
-    f3Desc: 'Live-verified on real EU DMC-G81 V1.60 hardware and checked across all 24 sections in native ARM Unicorn emulation.',
-    f4Title: 'Open Research',
-    f4Desc: 'Zero leaked AES keys, zero copyrighted .bin files — just reproducible analysis and transparent Python tools.',
-    stepsEyebrow: 'Workflow',
-    stepsTitle: 'How it works',
-    stepsLead: 'Users download the official update directly from Panasonic and apply the documented patch locally on their own machine.',
-    s1Title: 'Download stock update',
-    s1Desc: 'Get the official G81__V16.bin directly from Panasonic support and verify its SHA-256 checksum.',
-    s2Title: 'Patch & verify locally',
-    s2Desc: 'Apply the 4-byte patch at 0x800BF4A0 and validate all 24 sections and CRC32 offline.',
-    s3Title: 'RAM bypass & SD flash',
-    s3Desc: 'Set the volatile signature bypass in service RAM (0x01D9A6CC: 1 to 0) and flash via the stock SD updater as G80__V17.bin.',
+    demoEyebrow: 'Turntable',
+    demoTitle: '180° in four seconds.',
+    storyEyebrow: 'Background',
+    storyTitle: 'From RAM proof-of-concept to permanent CFW.',
+    storyP1: 'Today I finally got to the point where my Lumix G81 records past the 30-minute limit. The first breakthrough was a volatile RAM write that persisted until the camera was powered off.',
+    storyP2: 'Right after that came another giant breakthrough: I cracked the firmware encryption key and can now sign my own Custom Firmware that permanently eliminates the 30-minute limit. The public Git repository is available for anyone who wants to follow or reproduce the process.',
+    storyP3Lead: 'A huge thanks to',
+    storyP3Tail: ', who has extensive experience creating his own CFWs and helped by sharing insights into his process.',
     ctaEyebrow: 'Legal Notice & Source',
     ctaTitle: 'No firmware binaries. No keys.',
     ctaDesc: 'For copyright reasons, cfw.holmebengt.com does not host patched Panasonic .bin files or decryption keys. Only technical analysis, RAM protocol notes, and verification tooling are published.',
@@ -149,7 +97,6 @@ var HB_FLAGS = {
 
 const _storedLang = localStorage.getItem('hb-lang');
 let lang = (_storedLang === 'de' || _storedLang === 'en') ? _storedLang : 'de';
-let currentPhaseKey = 'phaseFront';
 
 function applyLang(l) {
   lang = l;
@@ -168,8 +115,6 @@ function applyLang(l) {
   if (flagEl) flagEl.innerHTML = l === 'de' ? HB_FLAGS.gb : HB_FLAGS.de;
   var labelEl = document.getElementById('lang-label');
   if (labelEl) labelEl.textContent = l === 'de' ? 'EN' : 'DE';
-  var phaseEl = document.getElementById('stage-phase');
-  if (phaseEl && t[currentPhaseKey]) phaseEl.textContent = t[currentPhaseKey];
   localStorage.setItem('hb-lang', l);
 }
 
@@ -177,13 +122,9 @@ function toggleLang() {
   applyLang(lang === 'de' ? 'en' : 'de');
 }
 
-// ── APPLE-STYLE CANVAS SCROLL CHOREOGRAPHY (72 Alpha WebP Frames + Optical LCD Zoom) ──
+// ── CANVAS SCROLL & DRAG CHOREOGRAPHY (96 Alpha WebP Frames + Aligned Rear HD) ──
 function clamp(v, lo, hi) {
   return v < lo ? lo : v > hi ? hi : v;
-}
-
-function easeInOutCubic(x) {
-  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 }
 
 function easeInOutSine(x) {
@@ -196,24 +137,25 @@ function pad4(n) {
 
 function initCameraStage() {
   var stage = document.getElementById('camera-stage');
+  var photoStage = document.getElementById('photo-stage');
   var canvas = document.getElementById('g81-canvas');
-  var hud = document.getElementById('hud-overlay');
-  var phaseEl = document.getElementById('stage-phase');
+  var loader = document.getElementById('stage-loader');
   var fillEl = document.getElementById('stage-progress-fill');
-  var pctEl = document.getElementById('stage-percent');
+  var angleEl = document.getElementById('stage-angle');
   var pills = [].slice.call(document.querySelectorAll('.stage-pill'));
   if (!stage || !canvas) return;
 
   var ctx = canvas.getContext('2d');
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ticking = false;
-  var hudMode = false;
 
-  var totalFrames = 72;
+  var totalFrames = 96;
+  var rearBox = [0.179354, 0.11, 0.641291, 0.78];
   var frames = new Array(totalFrames);
   var rearHdBmp = null;
   var lastDrawnIdx = -1;
   var lastHdAlpha = -1;
+  var manualProgress = null; // non-null when user drags or uses reduced-motion pills
 
   function loadBitmap(url) {
     if ('createImageBitmap' in window && 'fetch' in window) {
@@ -230,7 +172,7 @@ function initCameraStage() {
   }
 
   function sizeCanvas() {
-    var dpr = Math.min((window.devicePixelRatio || 1) * 1.35, 3);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var rect = canvas.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
     var tw = Math.round(rect.width * dpr);
@@ -255,6 +197,10 @@ function initCameraStage() {
     sizeCanvas();
     var bmp = findNearestLoaded(idx);
     if (!bmp && !rearHdBmp) return;
+    if (loader && !loader.classList.contains('is-hidden')) {
+      loader.classList.add('is-hidden');
+    }
+
     var cw = canvas.width;
     var ch = canvas.height;
     ctx.clearRect(0, 0, cw, ch);
@@ -266,11 +212,11 @@ function initCameraStage() {
     if (rearHdBmp && hdAlpha > 0.005) {
       ctx.save();
       ctx.globalAlpha = hdAlpha;
-      // Exact rear camera cutout bounds inside 1280x720 studio frame
-      var rx = cw * (292.317 / 1280);
-      var ry = ch * (122.4 / 720);
-      var rw = cw * (695.366 / 1280);
-      var rh = ch * (475.2 / 720);
+      // Pixel-exact alignment using manifest.json rearBox coordinates
+      var rx = cw * rearBox[0];
+      var ry = ch * rearBox[1];
+      var rw = cw * rearBox[2];
+      var rh = ch * rearBox[3];
       ctx.drawImage(rearHdBmp, rx, ry, rw, rh);
       ctx.restore();
     }
@@ -284,68 +230,38 @@ function initCameraStage() {
     });
   }
 
-  function setHud(on) {
-    hudMode = Boolean(on);
-    if (hud) {
-      hud.classList.toggle('is-visible', hudMode);
-      hud.setAttribute('aria-hidden', hudMode ? 'false' : 'true');
-    }
+  function getScrollProgress() {
+    var rect = stage.getBoundingClientRect();
+    var startOffset = window.innerHeight * 0.18;
+    var scrollable = Math.max(1, stage.offsetHeight - window.innerHeight + startOffset);
+    return clamp((startOffset - rect.top) / scrollable, 0, 1);
   }
 
-  function update() {
-    ticking = false;
-    var rect = stage.getBoundingClientRect();
-    var startOffset = window.innerHeight * 0.3;
-    var scrollable = Math.max(1, stage.offsetHeight - window.innerHeight + startOffset);
-    var p = reducedMotion ? 0.66 : clamp((startOffset - rect.top) / scrollable, 0, 1);
-
-    if (fillEl) fillEl.style.width = (p * 100).toFixed(1) + '%';
-    if (pctEl) pctEl.textContent = Math.round(p * 100) + '%';
-
-    if (reducedMotion) {
-      drawFrame(totalFrames - 1, 1);
-      return;
-    }
-
-    var idx = 0;
-    var hdAlpha = 0;
-
-    // 180-deg turntable across all 72 frames, then settle on the final frame
+  function renderProgress(p) {
     var tRot = easeInOutSine(clamp(p / 0.92, 0, 1));
-    idx = Math.round(tRot * (totalFrames - 1));
-    if (p > 0.92) {
-      // Blend into the full-res rear render so HolmeBengtCFW stays razor-sharp
-      hdAlpha = clamp((p - 0.92) / 0.07, 0, 1);
-    }
+    var idx = Math.round(tRot * (totalFrames - 1));
+    var hdAlpha = p > 0.92 ? clamp((p - 0.92) / 0.07, 0, 1) : 0;
 
     if (idx !== lastDrawnIdx || Math.abs(hdAlpha - lastHdAlpha) > 0.01) {
       drawFrame(idx, hdAlpha);
     }
 
-    if (p < 0.9 && hudMode) {
-      setHud(false);
-    }
+    var deg = Math.round(tRot * 180);
+    if (fillEl) fillEl.style.width = (tRot * 100).toFixed(1) + '%';
+    if (angleEl) angleEl.textContent = deg + '°';
 
-    var nextPhase = 'phaseFront';
     var nextPreset = 'front';
-    if (p >= 0.92) {
-      nextPhase = hudMode ? 'phaseHud' : 'phaseLcd';
-      nextPreset = hudMode ? 'hud' : 'lcd';
-    } else if (p >= 0.62) {
-      nextPhase = 'phaseRotate';
-      nextPreset = 'back';
-    } else if (p >= 0.28) {
-      nextPhase = 'phaseSide';
-      nextPreset = 'side';
-    }
-
-    if (nextPhase !== currentPhaseKey) {
-      currentPhaseKey = nextPhase;
-      if (phaseEl && T[lang][nextPhase]) {
-        phaseEl.textContent = T[lang][nextPhase];
-      }
-    }
+    if (tRot >= 0.72) nextPreset = 'back';
+    else if (tRot >= 0.28) nextPreset = 'side';
     setActivePill(nextPreset);
+  }
+
+  function update() {
+    ticking = false;
+    var p = manualProgress !== null
+      ? manualProgress
+      : (reducedMotion ? 1 : getScrollProgress());
+    renderProgress(p);
   }
 
   function requestUpdate() {
@@ -356,54 +272,89 @@ function initCameraStage() {
   }
 
   function scrollToProgress(targetP) {
+    if (reducedMotion) {
+      manualProgress = targetP;
+      requestUpdate();
+      return;
+    }
+    manualProgress = null;
     var topAbs = stage.getBoundingClientRect().top + window.scrollY;
-    var scrollable = Math.max(1, stage.offsetHeight - window.innerHeight);
+    var startOffset = window.innerHeight * 0.18;
+    var scrollable = Math.max(1, stage.offsetHeight - window.innerHeight + startOffset);
     window.scrollTo({
-      top: topAbs + scrollable * targetP,
-      behavior: reducedMotion ? 'auto' : 'smooth'
+      top: Math.max(0, topAbs - startOffset + scrollable * targetP),
+      behavior: 'smooth'
     });
   }
 
+  // Preset buttons
   pills.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var preset = btn.getAttribute('data-preset');
-      if (preset === 'front') {
-        setHud(false);
-        scrollToProgress(0.0);
-      } else if (preset === 'side') {
-        setHud(false);
-        scrollToProgress(0.33);
-      } else if (preset === 'back') {
-        setHud(false);
-        scrollToProgress(0.66);
-      } else if (preset === 'lcd') {
-        setHud(false);
-        scrollToProgress(0.88);
-        setActivePill('lcd');
-      } else if (preset === 'hud') {
-        setHud(true);
-        scrollToProgress(0.88);
-        setActivePill('hud');
-        currentPhaseKey = 'phaseHud';
-        if (phaseEl && T[lang].phaseHud) phaseEl.textContent = T[lang].phaseHud;
-      }
+      if (preset === 'front') scrollToProgress(0.0);
+      else if (preset === 'side') scrollToProgress(0.46);
+      else if (preset === 'back') scrollToProgress(1.0);
     });
   });
 
-  // Start preloading: Frame 1 + crisp rear HD first, then all remaining frames in batches
+  // Pointer drag-to-rotate on the camera stage
+  if (photoStage) {
+    var dragging = false;
+    var dragStartX = 0;
+    var dragStartP = 0;
+
+    photoStage.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      dragging = true;
+      dragStartX = e.clientX;
+      dragStartP = manualProgress !== null ? manualProgress : getScrollProgress();
+      photoStage.classList.add('is-dragging');
+      if (photoStage.setPointerCapture) photoStage.setPointerCapture(e.pointerId);
+    });
+
+    photoStage.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var delta = (e.clientX - dragStartX) / Math.max(240, photoStage.clientWidth * 0.65);
+      manualProgress = clamp(dragStartP + delta, 0, 1);
+      requestUpdate();
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      photoStage.classList.remove('is-dragging');
+      if (photoStage.releasePointerCapture && e && e.pointerId !== undefined) {
+        try { photoStage.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+    }
+    photoStage.addEventListener('pointerup', endDrag);
+    photoStage.addEventListener('pointercancel', endDrag);
+  }
+
+  // Return to scroll control whenever the user scrolls
+  window.addEventListener('scroll', function () {
+    if (manualProgress !== null && !reducedMotion) {
+      manualProgress = null;
+    }
+    requestUpdate();
+  }, { passive: true });
+
+  window.addEventListener('resize', function () {
+    lastDrawnIdx = -1;
+    requestUpdate();
+  }, { passive: true });
+
+  // Preload: Frame 1 + Last Frame + HD Rear first, then remaining frames in parallel
   function startLoading() {
     fetch('assets/frames/manifest.json')
-      .then(function (r) { return r.ok ? r.json() : { count: 72 }; })
-      .catch(function () { return { count: 72 }; })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .catch(function () { return {}; })
       .then(function (meta) {
-        totalFrames = meta.count || 72;
+        totalFrames = meta.count || 96;
+        if (Array.isArray(meta.rearBox) && meta.rearBox.length === 4) {
+          rearBox = meta.rearBox;
+        }
         frames = new Array(totalFrames);
-
-        loadBitmap('assets/g81-rear.png').then(function (bmp) {
-          rearHdBmp = bmp;
-          lastDrawnIdx = -1;
-          requestUpdate();
-        }).catch(function () {});
 
         loadBitmap('assets/frames/frame_0001.webp').then(function (bmp) {
           frames[0] = bmp;
@@ -411,10 +362,24 @@ function initCameraStage() {
           requestUpdate();
         }).catch(function () {});
 
-        // Load remaining frames smoothly in 6 parallel lanes
+        loadBitmap('assets/g81-rear.png').then(function (bmp) {
+          rearHdBmp = bmp;
+          lastDrawnIdx = -1;
+          requestUpdate();
+        }).catch(function () {});
+
+        loadBitmap('assets/frames/frame_' + pad4(totalFrames) + '.webp').then(function (bmp) {
+          frames[totalFrames - 1] = bmp;
+          if (Math.abs((totalFrames - 1) - lastDrawnIdx) <= 2) {
+            lastDrawnIdx = -1;
+            requestUpdate();
+          }
+        }).catch(function () {});
+
         var nextIdx = 1;
+        var lastIdx = totalFrames - 1;
         function pump() {
-          if (nextIdx >= totalFrames) return;
+          if (nextIdx >= lastIdx) return;
           var cur = nextIdx++;
           loadBitmap('assets/frames/frame_' + pad4(cur + 1) + '.webp')
             .then(function (bmp) {
@@ -431,13 +396,38 @@ function initCameraStage() {
       });
   }
 
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', function () {
-    lastDrawnIdx = -1;
-    requestUpdate();
-  }, { passive: true });
   startLoading();
   update();
+}
+
+// ── DEMO VIDEO PLAY / PAUSE + REDUCED MOTION ──
+function initDemoVideo() {
+  var video = document.getElementById('demo-video');
+  var btn = document.getElementById('video-toggle');
+  if (!video || !btn) return;
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) {
+    video.pause();
+    btn.classList.add('is-paused');
+  }
+
+  function syncBtn() {
+    var paused = video.paused;
+    btn.classList.toggle('is-paused', paused);
+    btn.setAttribute('aria-label', paused ? 'Video abspielen' : 'Video pausieren');
+  }
+
+  btn.addEventListener('click', function () {
+    if (video.paused) {
+      video.play().catch(function () {});
+    } else {
+      video.pause();
+    }
+  });
+  video.addEventListener('play', syncBtn);
+  video.addEventListener('pause', syncBtn);
+  syncBtn();
 }
 
 // ── REVEAL & SCROLL CUE ──
@@ -460,15 +450,23 @@ function initReveal() {
           io.unobserve(e.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
     items.forEach(function (el) { io.observe(el); });
   }
   window.addEventListener('scroll', check, { passive: true });
   window.addEventListener('resize', check, { passive: true });
   check();
 
+  var cue = document.getElementById('scroll-cue');
+  if (cue) {
+    cue.addEventListener('click', function () {
+      var stage = document.getElementById('camera-stage');
+      if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
   window.addEventListener('scroll', function () {
-    if (window.scrollY > 8) document.documentElement.classList.add('hide-cue');
+    document.documentElement.classList.toggle('hide-cue', window.scrollY > 24);
   }, { passive: true });
 }
 
@@ -481,6 +479,7 @@ function cfwInit() {
   applyLang(lang);
   initReveal();
   initCameraStage();
+  initDemoVideo();
 }
 cfwInit();
 document.addEventListener('DOMContentLoaded', cfwInit, { once: true });
