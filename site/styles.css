@@ -528,7 +528,7 @@ html.js .reveal.revealed { opacity: 1; }
   .shell { width: calc(100% - 32px); }
   .nav-inner { padding: 14px 18px; }
   .demo-section { padding: 10px 12px 0; }
-  .section { padding: 20px 0 14px; }
+  .section { padding: 52px 0 14px; }
   .footer-inner { padding: 28px 18px; }
 }
 @media (max-width: 560px) {
