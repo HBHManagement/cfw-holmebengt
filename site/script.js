@@ -137,6 +137,7 @@ function pad4(n) {
 
 function initCameraStage() {
   var stage = document.getElementById('camera-stage');
+  var viewport = stage ? stage.querySelector('.camera-viewport') : null;
   var photoStage = document.getElementById('photo-stage');
   var canvas = document.getElementById('g81-canvas');
   var loader = document.getElementById('stage-loader');
@@ -230,11 +231,18 @@ function initCameraStage() {
     });
   }
 
+  function getScrollBounds() {
+    var navH = 71;
+    var vpH = viewport ? viewport.offsetHeight : (window.innerHeight - navH);
+    var startTop = navH + Math.min(100, window.innerHeight * 0.12);
+    var endTop = navH - Math.max(1, stage.offsetHeight - vpH);
+    return { startTop: startTop, endTop: endTop, span: Math.max(1, startTop - endTop) };
+  }
+
   function getScrollProgress() {
     var rect = stage.getBoundingClientRect();
-    var startOffset = window.innerHeight * 0.18;
-    var scrollable = Math.max(1, stage.offsetHeight - window.innerHeight + startOffset);
-    return clamp((startOffset - rect.top) / scrollable, 0, 1);
+    var b = getScrollBounds();
+    return clamp((b.startTop - rect.top) / b.span, 0, 1);
   }
 
   function renderProgress(p) {
@@ -279,10 +287,9 @@ function initCameraStage() {
     }
     manualProgress = null;
     var topAbs = stage.getBoundingClientRect().top + window.scrollY;
-    var startOffset = window.innerHeight * 0.18;
-    var scrollable = Math.max(1, stage.offsetHeight - window.innerHeight + startOffset);
+    var b = getScrollBounds();
     window.scrollTo({
-      top: Math.max(0, topAbs - startOffset + scrollable * targetP),
+      top: Math.max(0, topAbs - b.startTop + b.span * targetP),
       behavior: 'smooth'
     });
   }
