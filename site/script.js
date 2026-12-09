@@ -152,6 +152,15 @@ function initCameraStage() {
 
   var totalFrames = 96;
   var rearBox = [0.179354, 0.11, 0.641291, 0.78];
+
+  // Measured union content box of the 96 turntable frames: the camera only
+  // occupies 60% width / 80.7% height of each render, the rest is transparent
+  // padding that looked like dead space above and below the camera.
+  var CONTENT_X = 0.19583;
+  var CONTENT_Y = 0.14074;
+  var CONTENT_W = 0.60000;
+  var CONTENT_H = 0.80741;
+  var CONTENT_ZOOM = 1.2385; // = 1 / CONTENT_H, camera fills the stage height exactly
   var frames = new Array(totalFrames);
   var rearHdBmp = null;
   var lastDrawnIdx = -1;
@@ -217,18 +226,30 @@ function initCameraStage() {
     var ch = canvas.height;
     ctx.clearRect(0, 0, cw, ch);
 
+    // Map the source frame so the measured content box is scaled up and
+    // centred, removing the baked-in transparent margin.
+    var scale = CONTENT_ZOOM;
+    var sx = cw * CONTENT_X;
+    var sy = ch * CONTENT_Y;
+    var sw = cw * CONTENT_W;
+    var sh = ch * CONTENT_H;
+    var dw = sw * scale;
+    var dh = sh * scale;
+    var dx = cw / 2 - dw / 2;
+    var dy = ch / 2 - dh / 2;
+
     if (bmp && hdAlpha < 0.999) {
       ctx.globalAlpha = 1;
-      ctx.drawImage(bmp, 0, 0, cw, ch);
+      ctx.drawImage(bmp, sx, sy, sw, sh, dx, dy, dw, dh);
     }
     if (rearHdBmp && hdAlpha > 0.005) {
       ctx.save();
       ctx.globalAlpha = hdAlpha;
-      // Pixel-exact alignment using manifest.json rearBox coordinates
-      var rx = cw * rearBox[0];
-      var ry = ch * rearBox[1];
-      var rw = cw * rearBox[2];
-      var rh = ch * rearBox[3];
+      // Rear HD inset uses the same transform so it stays pixel-aligned
+      var rx = dw * rearBox[0] + dx;
+      var ry = dh * rearBox[1] + dy;
+      var rw = dw * rearBox[2];
+      var rh = dh * rearBox[3];
       ctx.drawImage(rearHdBmp, rx, ry, rw, rh);
       ctx.restore();
     }
