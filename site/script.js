@@ -158,6 +158,17 @@ function initCameraStage() {
   var lastHdAlpha = -1;
   var manualProgress = null; // non-null when user drags or uses reduced-motion pills
 
+  // ── Rotation speed limiter ──
+  // The scroll position is the target, but the camera never rotates faster than
+  // MAX_DEG_PER_SEC. A fast fling therefore no longer snaps straight to 180°.
+  var MAX_DEG_PER_SEC = 170;
+  var targetProgress = 0;
+  var shownProgress = 0;
+  var progressInitialized = false;
+  var rafId = 0;
+  var lastTick = 0;
+  var draggingNow = false;
+
   function loadBitmap(url) {
     if ('createImageBitmap' in window && 'fetch' in window) {
       return fetch(url)
@@ -304,10 +315,61 @@ function initCameraStage() {
 
   function update() {
     ticking = false;
-    var p = manualProgress !== null
-      ? manualProgress
-      : (reducedMotion ? 1 : getScrollProgress());
-    renderProgress(p);
+    targetProgress = reducedMotion
+      ? 1
+      : (manualProgress !== null ? manualProgress : getScrollProgress());
+
+    if (reducedMotion) {
+      shownProgress = targetProgress;
+      progressInitialized = true;
+      renderProgress(shownProgress);
+      return;
+    }
+    // On first run (e.g. reload mid-page) jump straight to the current pose
+    if (!progressInitialized) {
+      progressInitialized = true;
+      shownProgress = targetProgress;
+      renderProgress(shownProgress);
+      return;
+    }
+    startTicker();
+  }
+
+  // Advances shownProgress toward targetProgress at a capped angular speed
+  function ticker(now) {
+    rafId = 0;
+    if (!lastTick) lastTick = now;
+    var dt = Math.min(0.06, (now - lastTick) / 1000);
+    lastTick = now;
+
+    var diff = targetProgress - shownProgress;
+
+    if (draggingNow) {
+      // Direct manipulation: follow the finger without lag
+      shownProgress = targetProgress;
+    } else if (Math.abs(diff) > 0.0008) {
+      var maxStep = (MAX_DEG_PER_SEC / 180) * dt;
+      // Exponential approach for a smooth landing, clamped to the speed limit
+      var step = Math.min(Math.abs(diff), Math.min(maxStep, Math.abs(diff) * 0.3 + 0.0004));
+      shownProgress = clamp(shownProgress + (diff > 0 ? step : -step), 0, 1);
+    } else {
+      shownProgress = targetProgress;
+    }
+
+    renderProgress(shownProgress);
+
+    if (draggingNow || Math.abs(targetProgress - shownProgress) > 0.0008) {
+      rafId = requestAnimationFrame(ticker);
+    } else {
+      lastTick = 0;
+    }
+  }
+
+  function startTicker() {
+    if (!rafId) {
+      lastTick = 0;
+      rafId = requestAnimationFrame(ticker);
+    }
   }
 
   function requestUpdate() {
@@ -324,6 +386,9 @@ function initCameraStage() {
       return;
     }
     manualProgress = null;
+    // Cap the jump: a large preset change still plays out at the rotation speed limit
+    targetProgress = targetP;
+    startTicker();
     var topAbs = stage.getBoundingClientRect().top + window.scrollY;
     var b = getScrollBounds();
     window.scrollTo({
@@ -351,6 +416,7 @@ function initCameraStage() {
     photoStage.addEventListener('pointerdown', function (e) {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       dragging = true;
+      draggingNow = true;
       dragStartX = e.clientX;
       dragStartP = manualProgress !== null ? manualProgress : getScrollProgress();
       photoStage.classList.add('is-dragging');
@@ -361,12 +427,14 @@ function initCameraStage() {
       if (!dragging) return;
       var delta = (e.clientX - dragStartX) / Math.max(240, photoStage.clientWidth * 0.65);
       manualProgress = clamp(dragStartP + delta, 0, 1);
+      targetProgress = manualProgress;
       requestUpdate();
     });
 
     function endDrag(e) {
       if (!dragging) return;
       dragging = false;
+      draggingNow = false;
       photoStage.classList.remove('is-dragging');
       if (photoStage.releasePointerCapture && e && e.pointerId !== undefined) {
         try { photoStage.releasePointerCapture(e.pointerId); } catch (_) {}
