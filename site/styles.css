@@ -24,7 +24,7 @@
   --accent-soft:   rgba(162, 140, 243, 0.18);
   --accent-glow:   rgba(162, 140, 243, 0.22);
   --shadow:        0 2px 20px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.05);
-  --shadow-hover:  0 16px 48px rgba(0, 0, 0, 0.14), 0 4px 0 rgba(0, 0, 0, 0.08);
+  --shadow-hover:  0 16px 48px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.08);
   --edge-hi:       rgba(255, 255, 255, 0.72);
   --ease:          cubic-bezier(0.22, 1, 0.36, 1);
   --radius:        20px;
@@ -209,19 +209,48 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
   position: relative;
   z-index: 2;
   height: var(--stage-h, 118vh);
-  margin-top: 0;
+  margin-top: 44px;
 }
 .camera-viewport {
   position: sticky;
   top: var(--stage-top, var(--nav-h));
-  height: auto;
-  overflow: clip;
+  height: calc(100svh - var(--nav-h));
+  overflow: visible;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 0;
-  padding: 6px 4px 0;
+  padding: 0 4px;
+}
+
+/* HUG MODE (small screens / portrait phones): the camera is far shorter than
+   the viewport, so centering would create huge empty bands above AND below it.
+   Instead the content hugs the nav and the dock sits right under the camera. */
+body.stage-hug .camera-viewport {
+  position: static;
+  height: auto;
+  justify-content: flex-start;
+  padding-top: 0;
+}
+body.stage-hug .camera-stage {
+  margin-top: 12px;
+}
+body.stage-hug .stage-dock {
+  margin-top: 0;
+}
+/* HUG MODE (phones): no sticky pinning. The camera is only ~265px tall on a
+   phone, so pinning it for a whole viewport left a big blank band under the
+   dock. Now the stage scrolls naturally — rotation still runs on scroll — and
+   the demo section follows directly after the dock. No blank, no overlap. */
+body.stage-hug .demo-section {
+  margin-top: 0;
+  padding: 18px 12px 0;
+}
+/* Grow the scene box to the scaled canvas' real visual height so the camera
+   never overflows the sticky top and the dock sits right under the pixels. */
+body.stage-hug .camera-scene {
+  padding-block: var(--cam-pad, 0px);
 }
 
 .camera-scene {
@@ -233,9 +262,11 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
   justify-content: center;
 }
 
+/* Gap between camera and dock bar is set by JS (absorbs the zoom overhang) */
+
 .photo-stage {
   position: relative;
-  width: min(1600px, 100%, calc((100svh - var(--nav-h) - 190px) * 16 / 9));
+  width: min(1600px, 100%, calc((100svh - var(--nav-h) - 118px) * 16 / 9));
   aspect-ratio: 16 / 9;
   display: flex;
   align-items: center;
@@ -251,8 +282,15 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
   width: 100%;
   height: 100%;
   display: block;
-  transform: scale(1.26);
+  /* Zoom lives HERE only (removes the baked-in transparent frame margin).
+     Never also crop inside drawFrame — that scales the camera twice.
+     translateY re-centers the CAMERA (its pixels sit low in the frame:
+     top margin 14.07%, bottom 5.19%), not just the frame box.
+     pointer-events: none — the scaled box is bigger than the visible
+     camera and must not block clicks meant for the dock below. */
+  transform: translateY(-2.4%) scale(1.26);
   transform-origin: center center;
+  pointer-events: none;
   filter: drop-shadow(0 24px 32px rgba(20, 14, 40, 0.22));
   will-change: contents;
 }
@@ -289,7 +327,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 4px;
+  margin-top: 26px;
   padding: 6px 14px 6px 6px;
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -355,7 +393,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 .demo-section {
   position: relative;
   z-index: 2;
-  padding: 0 16px;
+  padding: 26px 16px 0;
   margin-top: 0;
 }
 .demo-inner {
@@ -535,17 +573,15 @@ html.js .reveal.revealed { opacity: 1; }
   .hero { padding-top: 10px; }
   .hero-meta { gap: 6px; }
   .meta-pill { font-size: 11px; padding: 5px 11px; }
-  .camera-stage { height: calc(100svh - var(--nav-h) + 55svh); margin-top: 0; }
+  .camera-stage { margin-top: 30px; }
   .camera-viewport {
     top: var(--nav-h);
-    height: calc(100svh - var(--nav-h));
-    padding: 6px 2px 0;
-    justify-content: flex-start;
+    padding: 0 2px;
   }
   .photo-stage { width: 100%; }
-  .g81-canvas { transform: scale(1.5); }
-  .stage-dock { margin-top: 0; flex: 0 0 auto; }
-  .demo-section { margin-top: 0; padding-top: 0; }
+  .g81-canvas { transform: translateY(-3%) scale(1.5); }
+  .stage-dock { margin-top: 34px; flex: 0 0 auto; }
+  .demo-section { margin-top: 0; }
   .stage-dock {
     padding: 5px 10px 5px 5px;
     gap: 10px;
@@ -564,4 +600,5 @@ html.js .reveal.revealed { opacity: 1; }
   html.js .reveal, .reveal { opacity: 1; }
   .camera-stage { height: auto; }
   .camera-viewport { position: static; height: auto; min-height: 380px; }
+  .g81-canvas { transform: none; }
 }

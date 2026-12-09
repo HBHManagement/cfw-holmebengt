@@ -146,8 +146,99 @@ function initCameraStage() {
   var pills = [].slice.call(document.querySelectorAll('.stage-pill'));
   if (!stage || !canvas) return;
 
-  var ctx = canvas.getContext('2d');
+  // ── Content-based stage height ──
+  // Reserve for everything that visually extends beyond the camera box:
+  // the scaled/offset canvas overhang below its box + shadow blur reach.
+  // Sticky math: stage = viewport + scroll span so the dock never gets pushed
+  // below the fold; the rotation span is the pinned scroll distance.
+  var NAV_H = 71;
+  var DOCK_GAP = 26;   // camera box → dock bar
+  var SHADOW_PAD = 56; // drop-shadow reach below the canvas (0 24px 32px blur ≈ 56px)
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hug mode = the camera is far shorter than the viewport (portrait phones).
+  // Set by syncStageHeight, read by the scroll mapping.
+  function isHug() { return document.body.classList.contains('stage-hug'); }
+  function syncStageHeight() {
+    if (reducedMotion || !viewport) return;
+    var scene = viewport.querySelector('.camera-scene');
+    var dock = viewport.querySelector('.stage-dock');
+    if (!scene || !dock) return;
+    var sceneH = scene.offsetHeight || 0;
+    var dockH = dock.offsetHeight || 0;
+    if (!sceneH) return;
+
+    var vpH = Math.max(1, window.innerHeight - NAV_H);
+
+    // Read scale AND translateY from the applied transform so the geometry
+    // below matches the stylesheet exactly (no duplicated magic numbers).
+    var scaleV = 1, lift = 0;
+    try {
+      var trM = window.getComputedStyle(canvas).transform;
+      if (trM && trM !== 'none') {
+        var mm = trM.match(/matrix\(([^)]+)\)/);
+        if (mm) {
+          var parts = mm[1].split(',');
+          scaleV = parseFloat(parts[0]) || 1;
+          lift = parseFloat(parts[5]) || 0;
+        }
+      }
+    } catch (_) {}
+
+    // Camera pixel band inside the frame (measured from the 96 turntable frames)
+    var CAM_TOP_F = 0.14074, CAM_BOT_F = 0.94815;
+    var camTopRel = sceneH * 0.5 + (CAM_TOP_F - 0.5) * sceneH * scaleV + lift;
+    var camBotRel = sceneH * 0.5 + (CAM_BOT_F - 0.5) * sceneH * scaleV + lift;
+    var camVisH = camBotRel - camTopRel;
+
+    // HUG mode: the camera is much shorter than the viewport (portrait phones).
+    // Centering would park it between two huge empty bands, so instead the
+    // content hugs the nav and the dock sits right under the camera pixels.
+    var hug = (camVisH + 18 + dockH) < vpH * 0.8;
+    document.body.classList.toggle('stage-hug', hug);
+
+    var demoSection = document.querySelector('.demo-section');
+
+    if (hug) {
+      // ── PHONE MODE ──────────────────────────────────────────────────────
+      // The camera is only ~265px tall inside a ~770px viewport. Pinning it
+      // would leave a huge blank band, so on phones the stage simply flows
+      // with the page: camera (12px under the nav) -> 16px -> dock -> demo.
+      // Nothing is left blank because there is no scroll runway at all.
+      var padTop = Math.max(0, 12 - camTopRel);
+      var padBot = Math.max(0, camBotRel - sceneH + 16);
+      scene.style.paddingTop = Math.round(padTop) + 'px';
+      scene.style.paddingBottom = Math.round(padBot) + 'px';
+      stage.style.height = 'auto';
+      if (demoSection) {
+        demoSection.style.marginTop = '0px';
+        demoSection.style.paddingTop = '18px';
+      }
+      return;
+    }
+
+    // ── DESKTOP MODE ──────────────────────────────────────────────────────
+    scene.style.paddingTop = '';
+    scene.style.paddingBottom = '';
+
+    var rotSpan = Math.round(vpH * 0.6);
+    stage.style.height = Math.round(vpH + rotSpan) + 'px';
+
+    // Where does the dock sit inside the sticky panel? Measured, not assumed.
+    var dockBottomInVp = dock.getBoundingClientRect().bottom - viewport.getBoundingClientRect().top;
+
+    // Exact pull so the demo video starts `gap` px below the dock the moment
+    // the stage releases (then: stage bottom == nav + vpH):
+    //   demoTop = nav + vpH + margin, and must equal nav + dockBottom + gap.
+    if (demoSection) {
+      var gap = 16;
+      demoSection.style.paddingTop = '';
+      demoSection.style.marginTop = Math.round(dockBottomInVp + gap - vpH) + 'px';
+    }
+  }
+  syncStageHeight();
+
+  var ctx = canvas.getContext('2d');
   var ticking = false;
 
   var totalFrames = 96;
@@ -156,11 +247,9 @@ function initCameraStage() {
   // Measured union content box of the 96 turntable frames: the camera only
   // occupies 60% width / 80.7% height of each render, the rest is transparent
   // padding that looked like dead space above and below the camera.
-  var CONTENT_X = 0.19583;
-  var CONTENT_Y = 0.14074;
-  var CONTENT_W = 0.60000;
-  var CONTENT_H = 0.80741;
-  var CONTENT_ZOOM = 1.2385; // = 1 / CONTENT_H, camera fills the stage height exactly
+  // Zoom (removing the baked-in transparent frame margin) is done purely via
+  // CSS: .g81-canvas { transform: scale(1.2385) } in styles.css. Do NOT crop in
+  // drawFrame as well — that scales the camera twice and clips it.
   var frames = new Array(totalFrames);
   var rearHdBmp = null;
   var lastDrawnIdx = -1;
@@ -226,30 +315,18 @@ function initCameraStage() {
     var ch = canvas.height;
     ctx.clearRect(0, 0, cw, ch);
 
-    // Map the source frame so the measured content box is scaled up and
-    // centred, removing the baked-in transparent margin.
-    var scale = CONTENT_ZOOM;
-    var sx = cw * CONTENT_X;
-    var sy = ch * CONTENT_Y;
-    var sw = cw * CONTENT_W;
-    var sh = ch * CONTENT_H;
-    var dw = sw * scale;
-    var dh = sh * scale;
-    var dx = cw / 2 - dw / 2;
-    var dy = ch / 2 - dh / 2;
-
     if (bmp && hdAlpha < 0.999) {
       ctx.globalAlpha = 1;
-      ctx.drawImage(bmp, sx, sy, sw, sh, dx, dy, dw, dh);
+      ctx.drawImage(bmp, 0, 0, cw, ch);
     }
     if (rearHdBmp && hdAlpha > 0.005) {
       ctx.save();
       ctx.globalAlpha = hdAlpha;
-      // Rear HD inset uses the same transform so it stays pixel-aligned
-      var rx = dw * rearBox[0] + dx;
-      var ry = dh * rearBox[1] + dy;
-      var rw = dw * rearBox[2];
-      var rh = dh * rearBox[3];
+      // Pixel-exact alignment using manifest.json rearBox coordinates
+      var rx = cw * rearBox[0];
+      var ry = ch * rearBox[1];
+      var rw = cw * rearBox[2];
+      var rh = ch * rearBox[3];
       ctx.drawImage(rearHdBmp, rx, ry, rw, rh);
       ctx.restore();
     }
@@ -316,12 +393,27 @@ function initCameraStage() {
 
   function getScrollBounds() {
     var navH = 71;
-    var vpH = viewport ? viewport.offsetHeight : (window.innerHeight - navH);
     var stickyTop = navH;
     if (viewport) {
       var computedTop = parseFloat(window.getComputedStyle(viewport).top);
       if (!isNaN(computedTop)) stickyTop = computedTop;
     }
+
+    // PHONE MODE: no pinning. Rotate while the camera travels through the
+    // visible window: start when the stage top is still low on the screen,
+    // finish when it is about to slide under the nav. In this convention
+    // progress = (startTop - rect.top) / span, with rect.top = docTop - scrollY.
+    if (isHug()) {
+      var sceneH = (viewport.querySelector('.camera-scene') || {}).offsetHeight || 300;
+      var vph = window.innerHeight;
+      var camTop = 12;
+      var camBot = camTop + sceneH - 4;
+      var startTop = Math.max(camBot + 40, vph - camBot - 30); // fully visible
+      var endTop = Math.max(stickyTop - 40, camTop - 60);      // leaving
+      return { startTop: startTop, endTop: endTop, span: Math.max(1, startTop - endTop) };
+    }
+
+    var vpH = viewport ? viewport.offsetHeight : (window.innerHeight - navH);
     var stageDocTop = stage.getBoundingClientRect().top + window.scrollY;
     var preStickyGap = Math.max(0, stageDocTop - stickyTop);
     var leadIn = Math.max(0, Math.min(220, preStickyGap - 20));
@@ -495,8 +587,12 @@ function initCameraStage() {
   }, { passive: true });
 
   window.addEventListener('resize', function () {
+    syncStageHeight();
     lastDrawnIdx = -1;
     requestUpdate();
+  }, { passive: true });
+  window.addEventListener('orientationchange', function () {
+    setTimeout(function () { syncStageHeight(); lastDrawnIdx = -1; requestUpdate(); }, 220);
   }, { passive: true });
 
   // Preload: Frame 1 + Last Frame + HD Rear first, then remaining frames in parallel
