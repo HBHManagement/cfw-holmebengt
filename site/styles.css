@@ -208,12 +208,12 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 .camera-stage {
   position: relative;
   z-index: 2;
-  height: 118vh;
+  height: var(--stage-h, 118vh);
   margin-top: 44px;
 }
 .camera-viewport {
   position: sticky;
-  top: var(--nav-h);
+  top: var(--stage-top, var(--nav-h));
   height: auto;
   overflow: clip;
   display: flex;
@@ -235,7 +235,7 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
 
 .photo-stage {
   position: relative;
-  width: min(1600px, 100%, calc((100dvh - var(--nav-h) - 190px) * 16 / 9));
+  width: min(1600px, 100%, calc((100svh - var(--nav-h) - 190px) * 16 / 9));
   aspect-ratio: 16 / 9;
   display: flex;
   align-items: center;
@@ -535,16 +535,16 @@ html.js .reveal.revealed { opacity: 1; }
   .hero { padding-top: 36px; }
   .hero-meta { gap: 6px; }
   .meta-pill { font-size: 11px; padding: 5px 11px; }
-  .camera-stage { height: 98vh; margin-top: 20px; }
+  .camera-stage { height: calc(100svh - var(--nav-h) + 55svh); margin-top: 20px; }
   .camera-viewport {
-    top: calc(var(--nav-h) + (100dvh - var(--nav-h)) / 2 - (100vw * 9 / 32) - 52px);
-    height: auto;
-    padding: 0 2px 12px;
+    top: var(--nav-h);
+    height: calc(100svh - var(--nav-h));
+    padding: 0 2px;
     justify-content: center;
   }
   .photo-stage { width: 100%; }
-  .g81-canvas { transform: scale(1.45); }
-  .stage-dock { margin-top: 38px; flex: 0 0 auto; }
+  .g81-canvas { transform: scale(1.5); }
+  .stage-dock { margin-top: 22px; flex: 0 0 auto; }
   .demo-section { margin-top: 0; padding-top: 14px; }
   .stage-dock {
     padding: 5px 10px 5px 5px;
