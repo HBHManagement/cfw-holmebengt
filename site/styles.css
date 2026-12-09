@@ -228,7 +228,6 @@ html.hide-cue .scroll-cue { opacity: 0; pointer-events: none; }
    the viewport, so centering would create huge empty bands above AND below it.
    Instead the content hugs the nav and the dock sits right under the camera. */
 body.stage-hug .camera-viewport {
-  position: static;
   height: auto;
   justify-content: flex-start;
   padding-top: 0;
@@ -239,10 +238,11 @@ body.stage-hug .camera-stage {
 body.stage-hug .stage-dock {
   margin-top: 0;
 }
-/* HUG MODE (phones): no sticky pinning. The camera is only ~265px tall on a
-   phone, so pinning it for a whole viewport left a big blank band under the
-   dock. Now the stage scrolls naturally — rotation still runs on scroll — and
-   the demo section follows directly after the dock. No blank, no overlap. */
+/* HUG MODE (phones): the camera is pinned at the exact spot where it loads
+   (right under the hero) while the page scrolls, so the 0deg orientation is
+   held at page top. The sticky `top` is set by JS (pinTop); the stage is
+   stretched by JS to provide the rotation runway. The demo section flows in
+   behind and meets the dock once the rotation is complete. */
 body.stage-hug .demo-section {
   margin-top: 0;
   padding: 18px 12px 0;

@@ -159,6 +159,9 @@ function initCameraStage() {
   // Hug mode = the camera is far shorter than the viewport (portrait phones).
   // Set by syncStageHeight, read by the scroll mapping.
   function isHug() { return document.body.classList.contains('stage-hug'); }
+  // Rotation runway (px of scroll) while the phone viewport is pinned. Cached
+  // per innerWidth so iOS URL-bar height changes never snap the angle.
+  var hugR = 480, hugLastW = 0;
   function syncStageHeight() {
     if (reducedMotion || !viewport) return;
     var scene = viewport.querySelector('.camera-scene');
@@ -201,23 +204,35 @@ function initCameraStage() {
 
     if (hug) {
       // ── PHONE MODE ──────────────────────────────────────────────────────
-      // The camera is only ~265px tall inside a ~770px viewport. Pinning it
-      // would leave a huge blank band, so on phones the stage simply flows
-      // with the page: camera (12px under the nav) -> 16px -> dock -> demo.
-      // Nothing is left blank because there is no scroll runway at all.
+      // The camera is only ~265px tall inside a tall viewport, so it is pinned
+      // at the exact position where it loads (right under the hero) instead of
+      // screen centre. It holds 0deg there while the page scrolls and turns to
+      // 180deg exactly when the pin releases. No blank band above/below.
       var padTop = Math.max(0, 12 - camTopRel);
       var padBot = Math.max(0, camBotRel - sceneH + 16);
       scene.style.paddingTop = Math.round(padTop) + 'px';
       scene.style.paddingBottom = Math.round(padBot) + 'px';
-      stage.style.height = 'auto';
       if (demoSection) {
         demoSection.style.marginTop = '0px';
         demoSection.style.paddingTop = '18px';
       }
+
+      var stageTopDoc = stage.getBoundingClientRect().top + window.scrollY;
+      var viewportH = viewport.offsetHeight || (sceneH + dockH);
+
+      if (window.innerWidth !== hugLastW) {
+        hugLastW = window.innerWidth;
+        hugR = Math.round(Math.max(360, window.innerHeight * 0.6));
+      }
+
+      var pinTop = Math.max(NAV_H, Math.min(stageTopDoc, window.innerHeight - viewportH - 40));
+      viewport.style.top = Math.round(pinTop) + 'px';
+      stage.style.height = Math.round(viewportH + hugR) + 'px';
       return;
     }
 
     // ── DESKTOP MODE ──────────────────────────────────────────────────────
+    viewport.style.top = '';
     scene.style.paddingTop = '';
     scene.style.paddingBottom = '';
 
@@ -399,18 +414,13 @@ function initCameraStage() {
       if (!isNaN(computedTop)) stickyTop = computedTop;
     }
 
-    // PHONE MODE: no pinning. Rotate while the camera travels through the
-    // visible window: start when the stage top is still low on the screen,
-    // finish when it is about to slide under the nav. In this convention
-    // progress = (startTop - rect.top) / span, with rect.top = docTop - scrollY.
+    // PHONE MODE: the viewport is pinned at pinTop, so rotation progress is
+    // simply (pinTop - stageTop) / runway — 0deg at pin engagement (page top),
+    // 180deg at release. The stage rect still flows, the pin does the holding.
     if (isHug()) {
-      var sceneH = (viewport.querySelector('.camera-scene') || {}).offsetHeight || 300;
-      var vph = window.innerHeight;
-      var camTop = 12;
-      var camBot = camTop + sceneH - 4;
-      var startTop = Math.max(camBot + 40, vph - camBot - 30); // fully visible
-      var endTop = Math.max(stickyTop - 40, camTop - 60);      // leaving
-      return { startTop: startTop, endTop: endTop, span: Math.max(1, startTop - endTop) };
+      var pinTopHug = stickyTop;
+      var runway = Math.max(120, hugR || 480);
+      return { startTop: pinTopHug, endTop: pinTopHug - runway, span: runway };
     }
 
     var vpH = viewport ? viewport.offsetHeight : (window.innerHeight - navH);
