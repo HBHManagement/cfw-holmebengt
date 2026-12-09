@@ -242,8 +242,8 @@ function initCameraStage() {
     });
   }
 
-  // Measured cumulative visual rotation across frame_0001..frame_0096 (cancels baked-in ease-in/out & 6 trailing hold frames)
-  var FRAME_MOTION_LUT = [
+  // Measured cumulative visual rotation across frame_0001..frame_0096.
+  var FRAME_MOTION_LUT_RAW = [
     0, 0.0023, 0.00533, 0.00989, 0.01587, 0.0226, 0.0302, 0.03828, 0.04733, 0.05682,
     0.06704, 0.07748, 0.08886, 0.10005, 0.11123, 0.12251, 0.13386, 0.14551, 0.15738, 0.16912,
     0.18103, 0.19338, 0.20595, 0.21868, 0.23172, 0.24556, 0.25933, 0.27274, 0.28636, 0.29971,
@@ -256,20 +256,41 @@ function initCameraStage() {
     0.99848, 0.99878, 0.99909, 0.9994, 0.99978, 1
   ];
 
+  // The source clip eases out to a complete stop: the last frames are virtually
+  // identical (0.04-0.2 deg each), so they show no rotation while the counter
+  // kept running 170 -> 180. Drop that frozen tail and renormalise so the last
+  // usable frame lands exactly on 100 % (= 180 deg).
+  var FRAME_MOTION_LUT = (function (raw) {
+    var MIN_TAIL_DEG = 1.0;
+    var keep = raw.length;
+    while (keep > 2 && (raw[raw.length - 1] - raw[keep - 2]) * 180 < MIN_TAIL_DEG) keep--;
+    var out = raw.slice(0, keep);
+    var last = out[keep - 1] || 1;
+    for (var i = 0; i < keep; i++) out[i] = out[i] / last;
+    out[keep - 1] = 1;
+    return out;
+  })(FRAME_MOTION_LUT_RAW);
+
+  var LUT_FRAMES = FRAME_MOTION_LUT.length;
+
   function progressToFrameIndex(u, count) {
-    if (count !== FRAME_MOTION_LUT.length) {
-      return Math.round(u * (count - 1));
-    }
+    var maxIdx = Math.min(count, LUT_FRAMES) - 1;
     if (u <= 0) return 0;
-    if (u >= 1) return count - 1;
+    if (u >= 1) return maxIdx;
     var lo = 0;
-    var hi = count - 1;
+    var hi = maxIdx;
     while (hi - lo > 1) {
       var mid = (lo + hi) >> 1;
       if (FRAME_MOTION_LUT[mid] < u) lo = mid;
       else hi = mid;
     }
     return (u - FRAME_MOTION_LUT[lo]) <= (FRAME_MOTION_LUT[hi] - u) ? lo : hi;
+  }
+
+  // Real rotation of a frame, so the readout can never run ahead of the image
+  function frameAngle(idx) {
+    if (idx >= LUT_FRAMES) return 180;
+    return FRAME_MOTION_LUT[idx] * 180;
   }
 
   function getScrollBounds() {
@@ -303,7 +324,7 @@ function initCameraStage() {
       drawFrame(idx, hdAlpha);
     }
 
-    var deg = Math.round(tRot * 180);
+    var deg = Math.round(tRot >= 1 ? 180 : frameAngle(idx));
     if (fillEl) fillEl.style.width = (tRot * 100).toFixed(1) + '%';
     if (angleEl) angleEl.textContent = deg + '°';
 
