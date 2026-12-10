@@ -268,6 +268,9 @@ function initCameraStage() {
   var frames = new Array(totalFrames);
   var rearHdBmp = null;
   var lastDrawnIdx = -1;
+  // What is ACTUALLY on the canvas right now (lastDrawnIdx is also used as a
+  // "force a redraw" signal by the loaders, so it cannot answer this).
+  var paintedIdx = -1;
   var lastHdAlpha = -1;
   var manualProgress = null; // non-null when user drags or uses reduced-motion pills
 
@@ -320,7 +323,14 @@ function initCameraStage() {
 
   function drawFrame(idx, hdAlpha) {
     sizeCanvas();
-    var bmp = findNearestLoaded(idx);
+    // Hold the last clean frame until the requested one has actually loaded.
+    // Jumping to the nearest loaded frame made the camera snap to a wrong
+    // angle while the first-run download was still in flight (= visible judder).
+    var bmp = frames[idx];
+    if (!bmp) {
+      if (paintedIdx >= 0 && frames[paintedIdx]) return;
+      bmp = findNearestLoaded(idx); // only for the very first paint
+    }
     if (!bmp && !rearHdBmp) return;
     if (loader && !loader.classList.contains('is-hidden')) {
       loader.classList.add('is-hidden');
@@ -346,6 +356,7 @@ function initCameraStage() {
       ctx.restore();
     }
     lastDrawnIdx = idx;
+    paintedIdx = idx;
     lastHdAlpha = hdAlpha;
   }
 
@@ -447,13 +458,20 @@ function initCameraStage() {
       drawFrame(idx, hdAlpha);
     }
 
-    var deg = Math.round(tRot >= 1 ? 180 : frameAngle(idx));
-    if (fillEl) fillEl.style.width = (tRot * 100).toFixed(1) + '%';
+    // Lock the readout to the frame actually on screen: while a target frame is
+    // still downloading the counter must not run ahead of the image.
+    var shownProg = tRot;
+    if (!frames[idx] && paintedIdx >= 0 && frames[paintedIdx]) {
+      shownProg = frameAngle(paintedIdx) / 180;
+    }
+
+    var deg = Math.round(tRot >= 1 ? 180 : shownProg * 180);
+    if (fillEl) fillEl.style.width = (shownProg * 100).toFixed(1) + '%';
     if (angleEl) angleEl.textContent = deg + '°';
 
     var nextPreset = 'front';
-    if (tRot >= 0.72) nextPreset = 'back';
-    else if (tRot >= 0.28) nextPreset = 'side';
+    if (shownProg >= 0.72) nextPreset = 'back';
+    else if (shownProg >= 0.28) nextPreset = 'side';
     setActivePill(nextPreset);
   }
 
@@ -623,12 +641,6 @@ function initCameraStage() {
           requestUpdate();
         }).catch(function () {});
 
-        loadBitmap('assets/g81-rear.png').then(function (bmp) {
-          rearHdBmp = bmp;
-          lastDrawnIdx = -1;
-          requestUpdate();
-        }).catch(function () {});
-
         loadBitmap('assets/frames/frame_' + pad4(totalFrames) + '.webp').then(function (bmp) {
           frames[totalFrames - 1] = bmp;
           if (Math.abs((totalFrames - 1) - lastDrawnIdx) <= 2) {
@@ -639,8 +651,21 @@ function initCameraStage() {
 
         var nextIdx = 1;
         var lastIdx = totalFrames - 1;
+        var pumpsRunning = 6;
         function pump() {
-          if (nextIdx >= lastIdx) return;
+          if (nextIdx >= lastIdx) {
+            // Rotation frames are all in: only now fetch the 3.3 MB HD rear
+            // plate (needed at 180deg), which used to starve the frames.
+            pumpsRunning--;
+            if (pumpsRunning === 0 && !rearHdBmp) {
+              loadBitmap('assets/g81-rear.png').then(function (bmp) {
+                rearHdBmp = bmp;
+                lastDrawnIdx = -1;
+                requestUpdate();
+              }).catch(function () {});
+            }
+            return;
+          }
           var cur = nextIdx++;
           loadBitmap('assets/frames/frame_' + pad4(cur + 1) + '.webp')
             .then(function (bmp) {
