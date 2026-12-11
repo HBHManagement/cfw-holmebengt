@@ -20,7 +20,7 @@
   <link rel="preload" href="fonts/cabinet-grotesk-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/frames/frame_0001.webp" as="image">
   <link rel="preload" href="assets/g81-rear.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=43">
+  <link rel="stylesheet" href="styles.css?v=45">
 </head>
 <body>
   <div class="bg-grain" aria-hidden="true"></div>
@@ -45,7 +45,7 @@
   <header class="hero shell">
     <p class="eyebrow" data-i18n="heroEyebrow">Panasonic Lumix DMC-G81 · V1.60</p>
     <h1><span data-i18n="heroTitleLead">Aufnahmelimit</span> <em data-i18n="heroTitleAccent">entfernt.</em></h1>
-    <p class="hero-sub" data-i18n="heroSub">Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene. Scrolle nach unten oder ziehe die Kamera, um sie zu drehen.</p>
+    <p class="hero-sub" data-i18n="heroSub">Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene.</p>
     <button class="scroll-cue" id="scroll-cue" type="button" aria-label="Zur 3D-Kamera scrollen"><span></span><span></span></button>
   </header>
 
@@ -97,11 +97,9 @@
     <section class="section reveal">
       <div class="story-card">
         <span class="eyebrow" data-i18n="storyEyebrow">Hintergrund</span>
-        <h2 class="story-title" data-i18n="storyTitle">Vom RAM-Proof zum dauerhaften CFW-Patch.</h2>
+        <h2 class="story-title" data-i18n="storyTitle">Kein Limit mehr bei 29:59! Meine G81 ist ein EU-Modell und hat bei 29:59 abgeschnitten.</h2>
         <div class="story-text">
-          <p data-i18n="storyP1">Es ist endlich so weit: Meine Lumix G81 nimmt jetzt länger als das 30-Minuten-Limit auf. Der erste Durchbruch war ein flüchtiger RAM-Write, der bis zum Ausschalten der Kamera hielt.</p>
-          <p data-i18n="storyP2">Kurz darauf folgte der nächste große Meilenstein: Der Verschlüsselungs-Key der Firmware ist geknackt, sodass ich eine eigene Custom Firmware signieren kann, die das 30-Minuten-Aufnahmelimit dauerhaft entfernt. Das zugehörige Git-Repository ist öffentlich für alle, die den Prozess nachvollziehen möchten.</p>
-          <p class="story-thanks"><span data-i18n="storyP3Lead">Ein riesiges Dankeschön an</span> <a href="https://www.reddit.com/user/frxncyy_/" target="_blank" rel="noopener noreferrer">u/frxncyy_</a><span data-i18n="storyP3Tail">, der viel Erfahrung mit eigenen CFWs hat und mich mit wertvollen Infos zu seinem Vorgehen unterstützt hat.</span></p>
+          <p data-i18n="storyP1">Zu sehen ist mein EU-Modell der Lumix G81, nachdem ich per RAM-Flash die Firmware-Lizenzprüfung deaktiviert und meine eigene Custom Firmware geflasht habe, die das 30-Minuten-Limit aufhebt. Unten zeige ich dir, wie du es selbst machen kannst: entweder klassisch über mein Repo, oder du kopierst den Prompt in deinen KI-Agenten und lässt dich durchführen. Viel Erfolg.</p>
         </div>
       </div>
     </section>
@@ -112,13 +110,16 @@
         <span class="eyebrow" data-i18n="ctaEyebrow">Rechtlicher Hinweis &amp; Quellcode</span>
         <h2 data-i18n="ctaTitle">Keine Firmware-Binaries. Keine Keys.</h2>
         <p data-i18n="ctaDesc">Aus urheberrechtlichen Gründen hostet cfw.holmebengt.com ausdrücklich keine fertigen Panasonic .bin-Dateien und keine Entschlüsselungsschlüssel. Dokumentiert werden ausschließlich Analyse, RAM-Protokoll und reproduzierbare Verifikation.</p>
+        <p data-i18n="ctaHow">Und so geht es weiter: Kopiere den Prompt mit dem Button unten und schick ihn deinem KI-Agenten — er führt dich Schritt für Schritt durch den Prozess.</p>
         <div class="cta-actions">
-          <a class="button" href="https://github.com/HBHManagement/lumix-g81-recording-limit-hack" target="_blank" rel="noopener noreferrer">
+          <button type="button" class="button" id="cta-copy" data-copied-label="Kopiert ✓">
+            <span data-i18n="ctaBtnCopy">Prompt kopieren</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+          </button>
+          <a class="button ghost" href="https://github.com/HBHManagement/lumix-g81-recording-limit-hack" target="_blank" rel="noopener noreferrer">
             <span data-i18n="ctaBtnRepo">GitHub Repository</span>
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
           </a>
-          <a class="button ghost" href="https://blog.holmebengt.com" data-i18n="ctaBtnBlog">Blog</a>
-          <a class="button ghost" href="https://holmebengt.com" data-i18n="ctaBtnHub">holmebengt.com</a>
         </div>
       </div>
     </section>
@@ -138,6 +139,12 @@
     </div>
   </footer>
 
-  <script src="script.js?v=31"></script>
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" hidden>
+    <span class="copy-toast-title" data-i18n="copyToastTitle">Prompt kopiert</span>
+    <span class="copy-toast-text" data-i18n="copyToastText">Füge ihn jetzt in deinen KI-Agenten ein und schick ihn ab — er führt dich durch den Rest.</span>
+    <button type="button" class="copy-toast-close" id="copy-toast-close" aria-label="Schließen" data-i18n-aria="copyToastClose">×</button>
+  </div>
+
+  <script src="script.js?v=35"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@ const T = {
     heroEyebrow: 'Panasonic Lumix DMC-G81 · V1.60',
     heroTitleLead: 'Aufnahmelimit',
     heroTitleAccent: 'entfernt.',
-    heroSub: 'Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene. Scrolle nach unten oder ziehe die Kamera, um sie zu drehen.',
+    heroSub: 'Ein einziger 4-Byte-Patch entfernt die europäische 29:59-Videogrenze dauerhaft auf Hardware-Ebene.',
     metaBadge1: '4 Bytes · 0x800BF4A0',
     metaBadge2: 'Akku-raus-persistent',
     metaBadge3: 'Zero Binaries · Open Research',
@@ -36,17 +36,19 @@ const T = {
     demoEyebrow: 'Rundum',
     demoTitle: '180° in vier Sekunden.',
     storyEyebrow: 'Hintergrund',
-    storyTitle: 'Vom RAM-Proof zum dauerhaften CFW-Patch.',
-    storyP1: 'Es ist endlich so weit: Meine Lumix G81 nimmt jetzt länger als das 30-Minuten-Limit auf. Der erste Durchbruch war ein flüchtiger RAM-Write, der bis zum Ausschalten der Kamera hielt.',
-    storyP2: 'Kurz darauf folgte der nächste große Meilenstein: Der Verschlüsselungs-Key der Firmware ist geknackt, sodass ich eine eigene Custom Firmware signieren kann, die das 30-Minuten-Aufnahmelimit dauerhaft entfernt. Das zugehörige Git-Repository ist öffentlich für alle, die den Prozess nachvollziehen möchten.',
-    storyP3Lead: 'Ein riesiges Dankeschön an',
-    storyP3Tail: ', der viel Erfahrung mit eigenen CFWs hat und mich mit wertvollen Infos zu seinem Vorgehen unterstützt hat.',
+    storyTitle: 'Kein Limit mehr bei 29:59! Meine G81 ist ein EU-Modell und hat bei 29:59 abgeschnitten.',
+    storyP1: 'Zu sehen ist mein EU-Modell der Lumix G81, nachdem ich per RAM-Flash die Firmware-Lizenzprüfung deaktiviert und meine eigene Custom Firmware geflasht habe, die das 30-Minuten-Limit aufhebt. Unten zeige ich dir, wie du es selbst machen kannst: entweder klassisch über mein Repo, oder du kopierst den Prompt in deinen KI-Agenten und lässt dich durchführen. Viel Erfolg.',
     ctaEyebrow: 'Rechtlicher Hinweis & Quellcode',
     ctaTitle: 'Keine Firmware-Binaries. Keine Keys.',
     ctaDesc: 'Aus urheberrechtlichen Gründen hostet cfw.holmebengt.com ausdrücklich keine fertigen Panasonic .bin-Dateien und keine Entschlüsselungsschlüssel. Dokumentiert werden ausschließlich Analyse, RAM-Protokoll und reproduzierbare Verifikation.',
+    ctaHow: 'Und so geht es weiter: Kopiere den Prompt mit dem Button unten und schick ihn deinem KI-Agenten — er führt dich Schritt für Schritt durch den Prozess.',
     ctaBtnRepo: 'GitHub Repository',
-    ctaBtnBlog: 'Blog',
-    ctaBtnHub: 'holmebengt.com',
+    ctaBtnCopy: 'Prompt kopieren',
+    ctaBtnCopied: 'Kopiert ✓',
+    ctaPrompt: 'Ich habe eine Panasonic Lumix DMC-G81 (EU-Modell, Firmware V1.60) und will das 29:59-Aufnahmelimit dauerhaft entfernen.\n\nArbeite dieses Repository durch: https://github.com/HBHManagement/lumix-g81-recording-limit-hack\nLies zuerst docs/COMPLETE-GUIDE.md und docs/SAFE-FLASH-PROTOCOL.md und richte dann die Umgebung ein (Python 3, pip install pyusb libusb-package unicorn).\n\nFühre mich Schritt für Schritt durch die fünf Stufen. Die Original-Firmware lade ich selbst bei Panasonic herunter. Vor jedem Schreibzugriff auf die Kamera sag mir genau, was passiert, und warte auf mein ausdrückliches GO. Der Emulator-Check (tools/emu_g81_verify.py) muss PASS melden, bevor geflasht wird. Wenn ein Schritt nicht funktioniert oder unklar ist, sag es ehrlich statt zu raten.',
+    copyToastTitle: 'Prompt kopiert',
+    copyToastText: 'Füge ihn jetzt in deinen KI-Agenten ein und schick ihn ab — er führt dich durch den Rest.',
+    copyToastClose: 'Hinweis schließen',
     impressum: 'Impressum',
     agb: 'AGB',
     datenschutz: 'Datenschutz',
@@ -59,7 +61,7 @@ const T = {
     heroEyebrow: 'Panasonic Lumix DMC-G81 · V1.60',
     heroTitleLead: 'Recording limit',
     heroTitleAccent: 'lifted.',
-    heroSub: 'A single 4-byte patch permanently removes the European 29:59 video recording limit at the firmware level. Scroll down or drag the camera to rotate it.',
+    heroSub: 'A single 4-byte patch permanently removes the European 29:59 video recording limit at the firmware level.',
     metaBadge1: '4 Bytes · 0x800BF4A0',
     metaBadge2: 'Battery-pull persistent',
     metaBadge3: 'Zero Binaries · Open Research',
@@ -70,17 +72,19 @@ const T = {
     demoEyebrow: 'Turntable',
     demoTitle: '180° in four seconds.',
     storyEyebrow: 'Background',
-    storyTitle: 'From RAM proof-of-concept to permanent CFW.',
-    storyP1: 'Today I finally got to the point where my Lumix G81 records past the 30-minute limit. The first breakthrough was a volatile RAM write that persisted until the camera was powered off.',
-    storyP2: 'Right after that came another giant breakthrough: I cracked the firmware encryption key and can now sign my own Custom Firmware that permanently eliminates the 30-minute limit. The public Git repository is available for anyone who wants to follow or reproduce the process.',
-    storyP3Lead: 'A huge thanks to',
-    storyP3Tail: ', who has extensive experience creating his own CFWs and helped by sharing insights into his process.',
+    storyTitle: 'No more running out of time with the 29:59 limit! Mine is an EU model and it cut off at 29:59.',
+    storyP1: 'Shown is my EU model of a Lumix G81 after I performed a RAM flash to disable the firmware license checking and then flashed my own custom firmware lifting the 30 min limit. And below I show you how you can do it yourself: either read through my repo and do it the old school way, or copy the prompt to your favorite AI agent of your choice and he will walk you through. Either way — enjoy.',
     ctaEyebrow: 'Legal Notice & Source',
     ctaTitle: 'No firmware binaries. No keys.',
     ctaDesc: 'For copyright reasons, cfw.holmebengt.com does not host patched Panasonic .bin files or decryption keys. Only technical analysis, RAM protocol notes, and verification tooling are published.',
+    ctaHow: 'How to continue: copy the prompt with the button below and send it to your AI agent — it will walk you through the process step by step.',
     ctaBtnRepo: 'GitHub Repository',
-    ctaBtnBlog: 'Blog',
-    ctaBtnHub: 'holmebengt.com',
+    ctaBtnCopy: 'Copy prompt',
+    ctaBtnCopied: 'Copied ✓',
+    ctaPrompt: 'I have a Panasonic Lumix DMC-G81 (EU model, firmware V1.60) and want to permanently remove the 29:59 recording limit.\n\nWork through this repository: https://github.com/HBHManagement/lumix-g81-recording-limit-hack\nRead docs/COMPLETE-GUIDE.md and docs/SAFE-FLASH-PROTOCOL.md first, then set up the environment (Python 3, pip install pyusb libusb-package unicorn).\n\nGuide me step by step through all five stages. I download the original firmware from Panasonic myself. Before any write access to the camera, tell me exactly what happens and wait for my explicit GO. The emulator check (tools/emu_g81_verify.py) must report PASS before flashing. If a step does not work or is unclear, say so honestly instead of guessing.',
+    copyToastTitle: 'Prompt copied',
+    copyToastText: 'Now paste it into your AI agent and send it — it will guide you through the rest.',
+    copyToastClose: 'Dismiss notice',
     impressum: 'Legal Notice',
     agb: 'Terms',
     datenschutz: 'Privacy Policy',
@@ -109,6 +113,10 @@ function applyLang(l) {
   document.querySelectorAll('[data-i18n-href]').forEach(function (el) {
     var k = el.getAttribute('data-i18n-href');
     if (t[k] !== undefined) el.href = t[k];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+    var k = el.getAttribute('data-i18n-aria');
+    if (t[k] !== undefined) el.setAttribute('aria-label', t[k]);
   });
   document.documentElement.lang = l;
   var flagEl = document.getElementById('lang-flag');
@@ -756,6 +764,88 @@ function initReveal() {
   }, { passive: true });
 }
 
+// ── PROMPT COPY (CTA) ──
+function initCopyPrompt() {
+  var btn = document.getElementById('cta-copy');
+  if (!btn || btn.dataset.bound) return;
+  btn.dataset.bound = '1';
+  var label = btn.querySelector('[data-i18n="ctaBtnCopy"]');
+  var timer = null;
+
+  function promptText() {
+    var t = T[lang] || T.de;
+    return t.ctaPrompt || '';
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function feedback(ok) {
+    var t = T[lang] || T.de;
+    if (label) label.textContent = ok ? (t.ctaBtnCopied || 'Kopiert ✓') : (t.ctaBtnCopy || 'Prompt kopieren');
+    btn.classList.toggle('is-copied', ok);
+    if (ok) showToast();
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (label) label.textContent = (T[lang] || T.de).ctaBtnCopy;
+      btn.classList.remove('is-copied');
+    }, 2000);
+  }
+
+  var toast = document.getElementById('copy-toast');
+  var toastTimer = null;
+  var hideTimer = null;
+
+  function showToast() {
+    if (!toast) return;
+    clearTimeout(toastTimer);
+    clearTimeout(hideTimer);
+    toast.hidden = false;
+    void toast.offsetWidth;
+    toast.classList.add('is-visible');
+    toastTimer = setTimeout(hideToast, 7000);
+  }
+
+  function hideToast() {
+    if (!toast || toast.hidden) return;
+    clearTimeout(toastTimer);
+    toast.classList.remove('is-visible');
+    hideTimer = setTimeout(function () {
+      if (!toast.classList.contains('is-visible')) toast.hidden = true;
+    }, 300);
+  }
+
+  var closeBtn = document.getElementById('copy-toast-close');
+  if (closeBtn) closeBtn.addEventListener('click', hideToast);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') hideToast();
+  });
+
+  btn.addEventListener('click', function () {
+    var text = promptText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { feedback(true); },
+        function () { feedback(fallbackCopy(text)); }
+      );
+    } else {
+      feedback(fallbackCopy(text));
+    }
+  });
+}
+
 // ── INIT (Do not block on DOMContentLoaded) ──
 var _cfwInited = false;
 function cfwInit() {
@@ -766,6 +856,7 @@ function cfwInit() {
   initReveal();
   initCameraStage();
   initDemoVideo();
+  initCopyPrompt();
 }
 cfwInit();
 document.addEventListener('DOMContentLoaded', cfwInit, { once: true });

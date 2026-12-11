@@ -535,6 +535,42 @@ body.stage-hug .camera-scene {
   transition: transform .2s var(--ease), opacity .2s, background .2s;
 }
 .button:hover { transform: translateY(-1px); opacity: .94; }
+button.button { font: inherit; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.button.is-copied { background: var(--text); color: var(--bg); }
+
+/* ── Copy-Toast (Prompt kopiert) ── */
+.copy-toast {
+  position: fixed; left: 50%; bottom: 28px;
+  transform: translate(-50%, 16px);
+  z-index: 90;
+  max-width: min(440px, calc(100vw - 32px));
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 16px 44px 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-hover);
+  opacity: 0;
+  transition: opacity .28s var(--ease), transform .28s var(--ease);
+  text-align: left;
+}
+.copy-toast[hidden] { display: none; }
+.copy-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.copy-toast-title { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; color: var(--text); }
+.copy-toast-text { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.copy-toast-close {
+  position: absolute; top: 8px; right: 10px;
+  width: 28px; height: 28px; padding: 0;
+  background: none; border: 0; cursor: pointer;
+  font-size: 20px; line-height: 1; color: var(--muted);
+  border-radius: 8px;
+}
+.copy-toast-close:hover { color: var(--text); background: rgba(20, 14, 40, .06); }
+[data-theme="dark"] .copy-toast-close:hover { background: rgba(255, 255, 255, .08); }
+@media (max-width: 640px) {
+  .copy-toast { bottom: 16px; left: 16px; right: 16px; transform: translate(0, 16px); max-width: none; }
+  .copy-toast.is-visible { transform: translate(0, 0); }
+}
 .button.ghost {
   background: transparent;
   color: inherit;
