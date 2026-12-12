@@ -521,36 +521,57 @@ body.stage-hug .camera-scene {
 }
 [data-theme="dark"] .cta-block p { color: rgba(240, 239, 233, .78); }
 
-/* ── Rechtshinweis (rot) ── */
-.cta-warning {
+/* ── Status-Kachel: CFW (rot) / RAM-Write (grün) ── */
+.cta-notice {
   margin-top: 18px;
+  display: flex; flex-direction: column;
+  border: 1px solid rgba(20, 14, 40, .12);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.cta-notice-part {
   display: flex; flex-direction: column; gap: 6px;
   padding: 16px 18px;
-  border: 1px solid rgba(200, 30, 30, .34);
-  border-left: 4px solid #C81E1E;
-  border-radius: 14px;
-  background: rgba(200, 30, 30, .07);
+  border-left: 4px solid transparent;
 }
-.cta-warning-label {
+.cta-notice-part--cfw {
+  background: rgba(200, 30, 30, .07);
+  border-left-color: #C81E1E;
+}
+.cta-notice-part--ram {
+  background: rgba(15, 122, 61, .07);
+  border-left-color: #0F7A3D;
+  border-top: 1px solid rgba(20, 14, 40, .22);
+}
+.cta-notice-label {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .10em;
   text-transform: uppercase;
-  color: #A4161A;
 }
-.cta-warning-text {
+.cta-notice-text {
   font-size: 15px;
   font-weight: 600;
   line-height: 1.55;
-  color: #7F1414;
 }
-[data-theme="dark"] .cta-warning {
-  border-color: rgba(255, 90, 90, .30);
-  border-left-color: #FF5A5A;
+.cta-notice-part--cfw .cta-notice-label { color: #8E1013; }
+.cta-notice-part--cfw .cta-notice-text { color: #6E1010; }
+.cta-notice-part--ram .cta-notice-label { color: #0B5F31; }
+.cta-notice-part--ram .cta-notice-text { color: #0B4A27; }
+[data-theme="dark"] .cta-notice { border-color: rgba(255, 255, 255, .10); }
+[data-theme="dark"] .cta-notice-part--cfw {
   background: rgba(255, 70, 70, .10);
+  border-left-color: #FF5A5A;
 }
-[data-theme="dark"] .cta-warning-label { color: #FF8A8A; }
-[data-theme="dark"] .cta-warning-text { color: #FFD5D5; }
+[data-theme="dark"] .cta-notice-part--ram {
+  background: rgba(70, 220, 140, .10);
+  border-left-color: #6EE7A0;
+  border-top-color: rgba(255, 255, 255, .10);
+}
+[data-theme="dark"] .cta-notice-part--cfw .cta-notice-label { color: #FF8A8A; }
+[data-theme="dark"] .cta-notice-part--cfw .cta-notice-text { color: #FFD5D5; }
+[data-theme="dark"] .cta-notice-part--ram .cta-notice-label { color: #7CEFAE; }
+[data-theme="dark"] .cta-notice-part--ram .cta-notice-text { color: #CDF6DF; }
 .cta-actions {
   margin-top: 26px;
   display: flex; flex-wrap: wrap; gap: 12px;
